@@ -25,6 +25,9 @@ inversa del APK (jadx + apktool + hermes-dec).
 
 - 5 pestañas: Programados, Calendario, Auto-respuesta, Plantillas, Ajustes.
 - Compositor de mensajes con destinatarios, repetición, reintentos, seguimiento y prioridad.
+  **Elegir contactos**: en Android/Chrome se abre la agenda real del teléfono (Contact
+  Picker API — los mismos contactos que ves en WhatsApp); en iOS, agenda propia de la app
+  con alta manual e **importación por pegado/CSV** (WhatsApp no expone su agenda a webs).
 - Historial, Estadísticas y Modo campaña.
 - **Avisos push en iPhone**: la app te notifica a la hora exacta de cada envío (incluso
   con la app cerrada) mediante Web Push + GitHub Actions como servidor gratuito, y al
