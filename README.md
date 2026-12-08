@@ -1,8 +1,10 @@
 # Sendly — App Web (réplica iOS/Android)
 
-Réplica web de la app Android **Sendly** (`com.vitaliatec.sendly` v1.13.1), construida
-mediante ingeniería inversa del APK (jadx + apktool + hermes-dec) y ejecutada como
-**app web a pantalla completa** en iOS y Android.
+🌐 **Web en vivo:** https://axelrodriguez52.github.io/sendly-web/
+
+Réplica web de la app Android **Sendly** (`com.vitaliatec.sendly` v1.13.1), ejecutada
+como **app web a pantalla completa** en iOS y Android. Construida mediante ingeniería
+inversa del APK (jadx + apktool + hermes-dec).
 
 ## Cómo usarla en tu iPhone
 
