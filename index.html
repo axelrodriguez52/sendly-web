@@ -1671,6 +1671,36 @@ function swSetup(){
 }
 swSetup(); // al cargar este bloque (después de boot)
 
+/* Aviso local: si la app está abierta, notifica a la hora exacta aunque el
+   cron de GitHub se atrase (incidencia conocida de schedules en GitHub Actions).
+   En iOS se usa ServiceWorkerRegistration.showNotification (el constructor
+   Notification() no existe en la página de iOS). */
+function localNotifyCheck(){
+  if(typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  const now = Date.now();
+  const done = LS.get('pushNotifiedIds', []);
+  const fresh = (state.schedules || []).filter(s =>
+    (s.status === 'pending' || s.status === 'retrying') &&
+    s.scheduledAt <= now && s.scheduledAt > now - 15*60*1000 &&
+    !done.includes(String(s.id)));
+  if(!fresh.length) return;
+  fresh.forEach(s => {
+    const body = String(s.message || 'Mensaje programado').slice(0,140);
+    const show = { title: 'Sendly · hora de enviar', body, tag: String(s.id), // mismo tag que el push: se sustituyen, no duplican
+                   data: { url: PUSH_APP_URL } };
+    if(navigator.serviceWorker && navigator.serviceWorker.controller){
+      navigator.serviceWorker.ready.then(reg =>
+        reg.showNotification(show.title, {body: show.body, tag: show.tag, data: show.data,
+          icon:'apple-touch-icon.png', badge:'apple-touch-icon.png'}).catch(()=>{})
+      ).catch(()=>{});
+    } else {
+      try{ new Notification(show.title, {body, tag: show.tag}); }catch(e){}
+    }
+  });
+  LS.set('pushNotifiedIds', done.concat(fresh.map(s => String(s.id))).slice(-50));
+}
+setInterval(localNotifyCheck, 5000);
+
 /* ---------- respaldo JSON (export/import de la app original) ---------- */
 function exportBackup(){
   const data = {
