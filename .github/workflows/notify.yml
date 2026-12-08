@@ -1,0 +1,38 @@
+name: Avisos push Sendly
+
+on:
+  schedule:
+    - cron: '* * * * *'   # cada minuto: revisa la cola de avisos
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar web-push
+        run: npm install --prefix scripts --no-audit --no-fund
+
+      - name: Enviar avisos pendientes
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: node scripts/notify.js
+
+      - name: Guardar cola actualizada
+        run: |
+          if [ -n "$(git status --porcelain .push)" ]; then
+            git config user.name "sendly-bot"
+            git config user.email "sendly-bot@users.noreply.github.com"
+            git add .push
+            git commit -m "chore: cola de avisos actualizada [skip ci]"
+            git push
+          fi

@@ -685,6 +685,7 @@ function save(){
   LS.set('settings', state.settings);
   LS.set('campaign', state.campaign);
   LS.set('history', state.history);
+  if(typeof queuePushSync === 'function') queuePushSync(); // re-sincroniza la cola de avisos push
 }
 
 /* ---------- tema (useTheme: light/dark por ColorScheme) ---------- */
@@ -1510,6 +1511,29 @@ function renderSettings(){
     </div>
     <div class="pill-hint" style="text-align:left;font-size:11px">Importar en modo «Reemplazar» borra los datos actuales y deja solo los del respaldo.</div>
 
+    <!-- 9) Avisos push (iPhone) -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Avisos push (iPhone)</div>
+    <div style="padding:0 20px 8px;font-size:13px;color:var(--subtext)">
+      Recibe un aviso en tu iPhone a la hora exacta de cada envío programado (incluso con la app cerrada).
+      Al tocarlo se abre Sendly con el mensaje listo para enviar con un toque a WhatsApp.
+    </div>
+    <div style="padding:0 20px 8px">
+      <button class="btn" id="pushBtn" onclick="enablePush()">Activar avisos push</button>
+      <div id="pushStatus" style="font-size:12px;color:var(--subtext);padding-top:8px">Estado: ${pushStateText()}</div>
+    </div>
+    <div style="padding:4px 20px 8px">
+      <div style="font-size:13px;color:var(--subtext);padding-bottom:6px">Token de acceso personal de GitHub (PAT) · sólo se guarda en este dispositivo y se usa para subir tu cola de avisos al repositorio.</div>
+      <input class="input" id="pushPat" type="password" inputmode="numeric" autocomplete="off"
+             placeholder="ghp_… (Personal access token: repo · Contents: Read and write)"
+             value="${LS.get('pushPat','')}" onchange="LS.set('pushPat', this.value.trim())">
+      <div style="display:flex;gap:8px;padding-top:8px">
+        <button class="btn secondary" onclick="syncPushNow()">Sincronizar avisos ahora</button>
+      </div>
+      <div class="pill-hint" style="text-align:left;font-size:11px">
+        Crea el token en GitHub → Settings → Developer settings → Personal access tokens → Fine-grained (repo sendly-web, Contents: Read and write).
+      </div>
+    </div>
+
     <!-- disclaimer -->
     <div style="padding:12px 20px 28px;font-size:12px;line-height:18px;color:var(--muted);text-align:center">
       Sendly automatiza WhatsApp en tu propio teléfono. Automatizar WhatsApp puede ir contra sus términos de servicio; úsalo de forma responsable y solo con tu cuenta.
@@ -1546,6 +1570,105 @@ function toggleBehavior(k,el){
 }
 function setRandomWindow(v){ state.settings.behavior.randomWindowMinutes=v; save(); renderSettings(); }
 function setLang(l){ state.settings.language=l; save(); renderSettings(); toast(l==='es'?'Idioma: Español':'Language: English'); }
+
+/* ---------- Avisos push (Web Push en iOS/Android) ---------- */
+const VAPID_PUBLIC = 'BANwxnyloTDtRBjdmcx6-UEhhjRl3bpPpYl57OtdU9TF7bd0pS9UEASmslCq3agltDS2ZdOfBWLCFThZOqBN7uQ';
+const PUSH_REPO = 'axelrodriguez52/sendly-web';
+const PUSH_APP_URL = 'https://axelrodriguez52.github.io/sendly-web/';
+
+function pushStateText(){
+  if(location.protocol === 'file:') return 'Ábrela desde la web publicada (HTTPS) para poder activarlos.';
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)) return 'Este navegador no soporta avisos push.';
+  if(!('Notification' in window)) return 'Notificaciones no disponibles.';
+  if(Notification.permission === 'denied') return 'Permiso denegado · actívalo en los ajustes de Safari.';
+  if(Notification.permission === 'granted') return 'Permiso concedido ✓ · coloca la app en la pantalla de inicio para recibirlos con la app cerrada.';
+  return 'Sin activar.';
+}
+
+function urlB64ToUint8Array(b64){
+  const pad = '='.repeat((4 - b64.length % 4) % 4);
+  const raw = atob((b64 + pad).replace(/-/g,'+').replace(/_/g,'/'));
+  const out = new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i);
+  return out;
+}
+
+async function enablePush(){
+  if(location.protocol === 'file:'){ toast('Ábrela desde la web publicada (GitHub Pages) para activar los avisos.'); return; }
+  try{
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const perm = await Notification.requestPermission();
+    if(perm !== 'granted'){ toast('Permiso de notificaciones no concedido.'); renderSettings(); return; }
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC)
+    });
+    LS.set('pushSub', sub.toJSON());
+    toast('Avisos activados ✓');
+    await syncPushNow();
+  }catch(e){ console.error(e); toast('No se pudo activar push: ' + e.message); }
+  renderSettings();
+}
+
+function buildPushQueue(){
+  const now = Date.now();
+  return (state.schedules||[])
+    .filter(s => (s.status==='pending' || s.status==='retrying') && s.scheduledAt > now - 10*60*1000)
+    .map(s => ({
+      id: String(s.id),
+      sendAt: new Date(s.scheduledAt).toISOString(),
+      title: 'Sendly · hora de enviar',
+      body: String(s.message || 'Mensaje programado').slice(0,140)
+    }));
+}
+
+async function ghPut(path, content, message){
+  const token = LS.get('pushPat','');
+  if(!token) throw new Error('Falta el token PAT de GitHub en Ajustes.');
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify(content, null, 2))));
+  let sha;
+  const cur = await fetch('https://api.github.com/repos/'+PUSH_REPO+'/contents/'+path,
+    {headers:{Authorization:'Bearer '+token}});
+  if(cur.ok){ try{ sha = (await cur.json()).sha; }catch(e){} }
+  const r = await fetch('https://api.github.com/repos/'+PUSH_REPO+'/contents/'+path, {
+    method:'PUT',
+    headers:{Authorization:'Bearer '+token, 'Content-Type':'application/json'},
+    body: JSON.stringify({message, content: enc, ...(sha?{sha}:{})})
+  });
+  if(!r.ok){
+    let msg = 'HTTP '+r.status;
+    try{ msg += ': ' + (await r.json()).message; }catch(e){}
+    throw new Error('GitHub (' + msg + ')');
+  }
+  return r.json();
+}
+
+async function syncPushNow(){
+  try{
+    const sub = LS.get('pushSub', null);
+    if(!sub){ toast('Primero toca «Activar avisos push».'); return; }
+    const queue = buildPushQueue();
+    await ghPut('.push/subscriber.json', sub, 'sendly: suscriptor push');
+    await ghPut('.push/queue.json', queue, 'sendly: sincronizar cola de avisos');
+    LS.set('pushSyncAt', Date.now());
+    toast('Cola sincronizada ✓ ' + queue.length + ' aviso' + (queue.length===1?'':'s') + ' en cola.');
+    const el = $('#pushStatus');
+    if(el) el.textContent = 'Última sincronización: ' + new Date().toLocaleString('es') + ' · ' + queue.length + ' en cola.';
+  }catch(e){ console.error(e); toast('Error al sincronizar: ' + e.message); }
+}
+
+let pushSyncTimer = null;
+function queuePushSync(){
+  if(!LS.get('pushSub', null) || !LS.get('pushPat','')) return;
+  clearTimeout(pushSyncTimer);
+  pushSyncTimer = setTimeout(() => { syncPushNow().catch(()=>{}); }, 2000);
+}
+
+function swSetup(){
+  if(location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+swSetup(); // al cargar este bloque (después de boot)
 
 /* ---------- respaldo JSON (export/import de la app original) ---------- */
 function exportBackup(){
