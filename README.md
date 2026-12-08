@@ -11,6 +11,13 @@ inversa del APK (jadx + apktool + hermes-dec).
 1. Abre la URL en **Safari**.
 2. Toca **Compartir** (cuadro con flecha) → **Añadir a pantalla de inicio**.
 3. Se abre como app, sin barra de Safari, con icono propio y pantalla completa.
+4. (Opcional) Para **avisos push**: entra en **Ajustes → Avisos push (iPhone)**, crea un
+   [token de GitHub fine-grained](https://github.com/settings/tokens?type=beta)
+   (repo `sendly-web`, *Contents: Read and write*), pégalo en el campo PAT, toca
+   **Activar avisos push** y después **Sincronizar avisos ahora**. A partir de ahí,
+   cada envío programado te dispara un aviso a la hora exacta (cada 5 min GitHub
+   Actions revisa la cola). Los avisos caducan con el tiempo: si dejan de llegar,
+   vuelve a tocar «Activar avisos push».
 
 > También funciona en Chrome/Edge (Android y escritorio) como PWA.
 
@@ -19,6 +26,10 @@ inversa del APK (jadx + apktool + hermes-dec).
 - 5 pestañas: Programados, Calendario, Auto-respuesta, Plantillas, Ajustes.
 - Compositor de mensajes con destinatarios, repetición, reintentos, seguimiento y prioridad.
 - Historial, Estadísticas y Modo campaña.
+- **Avisos push en iPhone**: la app te notifica a la hora exacta de cada envío (incluso
+  con la app cerrada) mediante Web Push + GitHub Actions como servidor gratuito, y al
+  tocar el aviso se abre Sendly con el mensaje listo para enviar con un toque a WhatsApp.
+  Se activa en **Ajustes → Avisos push (iPhone)**.
 - Temas claro/oscuro con los tokens de color exactos extraídos del bytecode.
 - Motor de envío **simulado** con límites anti-bloqueo (la automatización real de
   WhatsApp usa servicios nativos de Android: servicio de accesibilidad y listener de
@@ -31,6 +42,9 @@ inversa del APK (jadx + apktool + hermes-dec).
 |---|---|
 | `index.html` | Aplicación completa (un solo archivo, sin dependencias) |
 | `apple-touch-icon.png` | Icono 180×180 para pantalla de inicio |
+| `sw.js` | Service Worker que muestra los avisos push |
+| `.github/workflows/notify.yml` | GitHub Actions: revisa la cola cada 5 min y envía los avisos |
+| `scripts/notify.js` | Envío real de Web Push (paquete `web-push` + claves VAPID como secretos) |
 
 Dato técnico: los textos, paleta, radii, logo vectorial y modelo de datos provienen de
 la descompilación del bundle Hermes (544.609 líneas) y de las fuentes Java.
