@@ -1679,10 +1679,11 @@ function localNotifyCheck(){
   if(typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
   const now = Date.now();
   const done = LS.get('pushNotifiedIds', []);
+  // clave id+hora: un aviso por disparo (las repeticiones reutilizan el id)
   const fresh = (state.schedules || []).filter(s =>
-    (s.status === 'pending' || s.status === 'retrying') &&
+    s.status !== 'cancelled' &&
     s.scheduledAt <= now && s.scheduledAt > now - 15*60*1000 &&
-    !done.includes(String(s.id)));
+    !done.includes(String(s.id) + '@' + s.scheduledAt));
   if(!fresh.length) return;
   fresh.forEach(s => {
     const body = String(s.message || 'Mensaje programado').slice(0,140);
@@ -1697,7 +1698,7 @@ function localNotifyCheck(){
       try{ new Notification(show.title, {body, tag: show.tag}); }catch(e){}
     }
   });
-  LS.set('pushNotifiedIds', done.concat(fresh.map(s => String(s.id))).slice(-50));
+  LS.set('pushNotifiedIds', done.concat(fresh.map(s => String(s.id) + '@' + s.scheduledAt)).slice(-50));
 }
 setInterval(localNotifyCheck, 5000);
 
