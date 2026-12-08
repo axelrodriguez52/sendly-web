@@ -1,8 +1,1 @@
-[
-  {
-    "id": "test-e2e",
-    "sendAt": "2026-12-08T17:25:58Z",
-    "title": "Sendly · hora de enviar",
-    "body": "Prueba end-to-end de aviso push desde GitHub Actions"
-  }
-]
+[]
