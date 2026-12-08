@@ -2,7 +2,7 @@ name: Avisos push Sendly
 
 on:
   schedule:
-    - cron: '* * * * *'   # cada minuto: revisa la cola de avisos
+    - cron: '*/5 * * * *'   # cada 5 min: el intervalo mínimo que ejecuta GitHub Actions
   workflow_dispatch: {}
 
 permissions:
