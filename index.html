@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- ============ iOS: app web a pantalla completa ============
+     Safari → Compartir → "Añadir a pantalla de inicio"
+     La app abre en modo standalone sin barra de Safari. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sendly">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F5F6FA">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Sendly%22%2C%22short_name%22%3A%22Sendly%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5F6FA%22%2C%22theme_color%22%3A%22%234F46E5%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22apple-touch-icon.png%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<title>Sendly — Mensajería automática</title>
+<style>
+/* ============================================================
+   SENDLY WEB — réplica de com.vitaliatec.sendly v1.13.1
+   Tokens extraídos por ingeniería inversa de la APK:
+   theme.js (bundle decompiled L225302-225316)
+   ============================================================ */
+:root{
+  /* paleta clara (light) */
+  --bg:#F5F6FA; --card:#FFFFFF; --cardAlt:#F0F1F6;
+  --text:#0F1115; --subtext:#5B6270; --muted:#626978; --border:#E7E9F0;
+  --brand:#4F46E5; --brandSoft:#EEF0FF; --onBrand:#FFFFFF;
+  --success:#0A7D58; --successSoft:#E5F7F0;
+  --warning:#A05C0A; --warningSoft:#FDF1DF;
+  --danger:#C62D33; --dangerSoft:#FDECEC;
+  --overlay:rgba(15,17,21,0.45);
+  /* radius: {sm:10, md:16, lg:22, xl:28, pill:999} */
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:28px; --r-pill:999px;
+  --hairline:1px;
+}
+[data-theme="dark"]{
+  --bg:#0B0C10; --card:#16171E; --cardAlt:#1E2029;
+  --text:#F4F5F8; --subtext:#A0A6B4; --muted:#8A91A0; --border:#262832;
+  --brand:#7C7CFF; --brandSoft:#1D1E33; --onBrand:#0B0C10;
+  --success:#35D0A0; --successSoft:#12261F;
+  --warning:#E0A94E; --warningSoft:#2A2313;
+  --danger:#FF6B6B; --dangerSoft:#2B1717;
+  --overlay:rgba(0,0,0,0.6);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;
+  overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:14px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0;
+  touch-action:manipulation}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--text);   /* 16px: iOS Safari no hace zoom al enfocar */
+  -webkit-user-select:text;user-select:text;touch-action:manipulation}
+.chip,.tab,.switch,.fab{touch-action:manipulation}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ---------- barra de estado iOS (modo standalone) ----------
+   apple-mobile-web-app-status-bar-style = black-translucent:
+   el contenido queda bajo la barra, así que pintamos una franja
+   índigo (texto blanco siempre legible) y reservamos su alto. */
+html.standalone body::before{
+  content:"";position:fixed;top:0;left:0;right:0;
+  height:env(safe-area-inset-top);
+  background:#4F46E5;z-index:90;pointer-events:none;
+}
+html.standalone .screen{padding-top:env(safe-area-inset-top)}
+
+/* ---------- marco tipo teléfono ---------- */
+#phone{
+  position:relative; max-width:440px; min-height:100dvh; margin:0 auto;
+  background:var(--bg); overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.12);
+}
+.screen{display:none; flex-direction:column; min-height:100dvh; padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.screen.active{display:flex}
+
+/* ---------- tipografía de títulos ---------- */
+.h-title{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--text);margin:0}
+.h-sub{font-size:14px;color:var(--subtext);margin:4px 0 0}
+.section-title{font-size:17px;font-weight:700}
+
+/* ---------- header ---------- */
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px 4px;
+}
+.header-actions{display:flex;align-items:center;gap:4px}
+.icon-btn{
+  width:36px;height:36px;border-radius:18px;background:var(--card);
+  border:var(--hairline) solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--subtext);
+}
+.icon-btn:active{opacity:.7}
+/* pill de estado del motor */
+.engine-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:var(--r-pill);
+  background:var(--successSoft); font-size:11px;font-weight:700;color:var(--success);
+}
+.engine-pill.off{background:var(--warningSoft);color:var(--warning)}
+.engine-dot{width:7px;height:7px;border-radius:3.5px;background:currentColor}
+
+/* ---------- logo Sendly (SendlyLogo / SendlyIconMark) ---------- */
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{display:block}
+.logo .text-row{display:flex;align-items:baseline;gap:5px}
+.logo .name{font-weight:800;letter-spacing:-.6px;color:var(--text)}
+.logo .brand-dot{border-radius:50%;background:#0A7D58;box-shadow:0 0 6px rgba(10,125,88,.4)}
+[data-theme="dark"] .logo .brand-dot{background:#35D0A0;box-shadow:0 0 8px rgba(53,208,160,.8)}
+.logo .subtitle{
+  font-size:9px;letter-spacing:1.2px;font-weight:700;color:var(--subtext);
+  margin-top:2px;
+}
+
+/* ---------- tarjeta base (Card) ---------- */
+.card{
+  background:var(--card); border:var(--hairline) solid var(--border);
+  border-radius:var(--r-md); padding:14px; margin:0 20px 12px;
+}
+.card.pressable:active{opacity:.85}
+
+/* ---------- banner (campaña / automatización) ---------- */
+.banner{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.banner .b-icon{flex-shrink:0;margin-top:1px}
+.banner .b-title{font-size:15px;font-weight:700}
+.banner .b-sub{font-size:13px;color:var(--subtext);margin-top:2px}
+.banner .b-chev{margin-left:auto;color:var(--muted);align-self:center}
+.banner.warn{border-color:var(--warning)}
+
+/* ---------- chips de filtro ---------- */
+.chips{
+  display:flex;gap:4px;overflow-x:auto;padding:0 20px 12px;
+  scrollbar-width:none;
+}
+.chip{
+  display:flex;align-items:center;flex-shrink:0;
+  padding:8px 14px;border-radius:var(--r-pill);
+  background:var(--card); border:var(--hairline) solid var(--border);
+  font-size:13px;font-weight:600;color:var(--text); white-space:nowrap;
+}
+.chip.active{background:var(--brand);border-color:var(--brand);color:var(--onBrand);font-weight:700}
+.chip .count{
+  margin-left:12px;padding:1px 6px;min-width:18px;text-align:center;
+  border-radius:var(--r-pill);background:var(--cardAlt);
+  font-size:11px;font-weight:700;color:var(--subtext);
+}
+.chip.active .count{background:rgba(0,0,0,.18);color:var(--onBrand)}
+
+/* ---------- tarjeta de mensaje (swipeable) ---------- */
+.swipe{position:relative;margin:0 20px 12px;border-radius:var(--r-md);overflow:hidden}
+.swipe-actions{
+  position:absolute;inset:0 0 0 auto;display:flex;flex-direction:row;
+}
+.swipe-actions button{
+  width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:11px;font-weight:700;
+}
+.swipe-fg{
+  position:relative;background:var(--card);
+  border:var(--hairline) solid var(--border);border-radius:var(--r-md);
+  padding:14px; touch-action:pan-y; user-select:none;
+  transition:transform .22s cubic-bezier(.2,.9,.3,1);
+}
+.swipe-fg.dragging{transition:none}
+.msg-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.msg-names{font-size:16px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count-pill{
+  background:var(--brandSoft);border-radius:999px;padding:2px 8px;margin-right:8px;
+  font-size:12px;font-weight:700;color:var(--brand);flex-shrink:0;
+}
+.badge{
+  display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.badge.pending{background:var(--warningSoft);color:var(--warning)}
+.badge.retrying{background:var(--warningSoft);color:var(--warning)}
+.badge.sent{background:var(--successSoft);color:var(--success)}
+.badge.failed{background:var(--dangerSoft);color:var(--danger)}
+.badge.cancelled{background:var(--cardAlt);color:var(--subtext)}
+.msg-preview{
+  font-size:14px;color:var(--subtext);margin-top:8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.msg-meta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:12px;
+  font-size:13px;color:var(--muted);
+}
+.msg-meta .m-item{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+.msg-meta .m-repeat{color:var(--brand)}
+.fail-box{
+  margin-top:12px;background:var(--dangerSoft);border-radius:var(--r-sm);
+  padding:12px;font-size:12px;font-weight:600;color:var(--danger);
+}
+
+/* ---------- FAB ---------- */
+.fab{
+  position:absolute;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:30px;
+  background:var(--brand);color:var(--onBrand);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 12px rgba(0,0,0,.2);z-index:30;
+}
+.fab:active{transform:scale(.96)}
+
+/* ---------- pista iOS "Añadir a pantalla de inicio" ---------- */
+#iosHint{
+  position:fixed;left:12px;right:12px;bottom:calc(156px + env(safe-area-inset-bottom));
+  max-width:416px;margin:0 auto;z-index:44;
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:var(--hairline) solid var(--border);
+  border-radius:var(--r-md);padding:12px 14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  font-size:13px;color:var(--subtext);line-height:1.4;
+  animation:hintIn .3s ease both;
+}
+#iosHint svg{color:var(--brand);flex-shrink:0}
+#iosHint b{color:var(--text)}
+#iosHint button{color:var(--muted);font-size:15px;padding:2px 4px;flex-shrink:0}
+@keyframes hintIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- empty state ---------- */
+.empty{padding:64px 32px;text-align:center}
+.empty .e-title{font-size:17px;font-weight:700}
+.empty .e-sub{font-size:14px;color:var(--subtext);margin-top:8px}
+
+/* ---------- tab bar (height 64, label 11/600 + safe area iOS) ---------- */
+.tabbar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:440px;
+  height:calc(64px + env(safe-area-inset-bottom));
+  display:flex;background:var(--card);border-top:var(--hairline) solid var(--border);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  z-index:40;
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted);font-size:11px;font-weight:600;
+}
+.tab.active{color:var(--brand)}
+.tab.active svg{stroke:var(--brand)}
+
+/* ---------- modal / sheet ---------- */
+.overlay{
+  position:absolute;inset:0;background:var(--overlay);z-index:50;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.show{display:flex}
+.overlay.center{align-items:center}
+.sheet{
+  width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:var(--bg);border-radius:var(--r-lg) var(--r-lg) 0 0;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  animation:sheetUp .28s cubic-bezier(.2,.9,.3,1);
+}
+.overlay.center .sheet{border-radius:var(--r-lg);margin:16px;max-height:86dvh;animation:pop .2s ease;
+  padding-bottom:24px}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.sheet-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 8px;position:sticky;top:0;background:var(--bg);z-index:2;
+}
+.sheet-header .s-title{font-size:17px;font-weight:700}
+
+/* ---------- botones ---------- */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:14px;border-radius:var(--r-md);
+  font-size:15px;font-weight:700;
+}
+.btn.primary{background:var(--brand);color:var(--onBrand)}
+.btn.secondary{background:var(--card);border:var(--hairline) solid var(--border);color:var(--text)}
+.btn.danger{background:var(--dangerSoft);color:var(--danger)}
+.btn:active{opacity:.85}
+
+/* ---------- formulario ---------- */
+.field{margin:0 20px 14px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--subtext);margin-bottom:6px}
+.input,.textarea{
+  width:100%;background:var(--card);border:var(--hairline) solid var(--border);
+  border-radius:var(--r-sm);padding:12px;outline:none;
+}
+.input:focus,.textarea:focus{border-color:var(--brand)}
+.textarea{min-height:110px;resize:vertical;line-height:1.5}
+.row2{display:flex;gap:10px;margin:0 20px 14px}
+.row2 .field{margin:0;flex:1}
+
+/* ---------- toggles ---------- */
+.switch{position:relative;width:46px;height:28px;border-radius:14px;background:var(--cardAlt);flex-shrink:0;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch.on{background:var(--success)}
+.switch.on::after{transform:translateX(18px)}
+
+/* ---------- listas de ajustes ---------- */
+.settings-group{margin:0 20px 16px;background:var(--card);border:var(--hairline) solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.settings-row{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:var(--hairline) solid var(--border)}
+.settings-row:last-child{border-bottom:none}
+.settings-row .s-label{flex:1;font-size:14px;font-weight:600}
+.settings-row .s-hint{font-size:12px;color:var(--subtext);font-weight:400;margin-top:2px}
+.settings-row .s-value{font-size:13px;color:var(--subtext)}
+.group-title{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--subtext);margin:0 20px 8px}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--bg);padding:10px 18px;border-radius:var(--r-pill);
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;
+  max-width:90%;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- splash / lock ---------- */
+#splash{
+  position:absolute;inset:0;background:#4F46E5;z-index:80;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .45s;overflow:hidden;
+}
+#splash.hide{opacity:0;pointer-events:none}
+.splash-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.splash-rings .ring{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.85);
+  animation:ringPulse 2.4s ease-out infinite;
+}
+.splash-rings .r2{animation-delay:1.2s}
+@keyframes ringPulse{
+  0%{transform:scale(.75);opacity:.45}
+  60%{opacity:.22}
+  100%{transform:scale(1.75);opacity:0}
+}
+.splash-core{display:flex;flex-direction:column;align-items:center;animation:coreIn .6s ease both}
+@keyframes coreIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.splash-word{
+  font-size:40px;font-weight:800;letter-spacing:.5px;color:#FFFFFF;margin-top:18px;
+}
+.splash-tag{font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);margin-top:8px}
+.splash-dots{position:absolute;bottom:44px;display:flex;gap:10px}
+.splash-dots span{
+  width:9px;height:9px;border-radius:50%;background:#FFFFFF;
+  animation:dotPulse 1.4s ease-in-out infinite;
+}
+.splash-dots span:nth-child(2){animation-delay:.2s}
+.splash-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+#lock{
+  position:absolute;inset:0;background:var(--bg);z-index:70;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;
+}
+#lock.show{display:flex}
+
+/* ---------- calendario ---------- */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 20px}
+.cal-head{font-size:11px;font-weight:700;color:var(--subtext);text-align:center;padding:6px 0}
+.cal-day{
+  aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:var(--r-sm);font-size:14px;position:relative;background:var(--card);
+  border:var(--hairline) solid var(--border);
+}
+.cal-day.dim{opacity:.35;background:transparent;border-color:transparent}
+.cal-day.today{border-color:var(--brand);color:var(--brand);font-weight:700}
+.cal-day.selected{background:var(--brand);color:var(--onBrand);border-color:var(--brand);font-weight:700}
+.cal-day .dots{display:flex;gap:2px;margin-top:3px;height:5px}
+.cal-day .dot{width:5px;height:5px;border-radius:50%}
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 20px 4px}
+.cal-nav .m-name{font-size:16px;font-weight:700;min-width:150px;text-align:center;text-transform:capitalize}
+
+/* ---------- stats ---------- */
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px 14px}
+.stat-card{background:var(--card);border:var(--hairline) solid var(--border);border-radius:var(--r-md);padding:14px}
+.stat-card .st-num{font-size:24px;font-weight:800}
+.stat-card .st-label{font-size:12px;color:var(--subtext);margin-top:2px}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:130px;padding:0 20px;margin-bottom:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--brand);min-height:2px}
+.bar.alt{background:var(--success)}
+.bar-label{font-size:10px;color:var(--muted)}
+
+/* ---------- plantillas ---------- */
+.tpl-card{background:var(--card);border:var(--hairline) solid var(--border);border-radius:var(--r-md);padding:14px;margin:0 20px 10px}
+.tpl-name{font-size:15px;font-weight:700}
+.tpl-content{font-size:13px;color:var(--subtext);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tpl-actions{display:flex;gap:8px;margin-top:10px}
+.tpl-actions button{font-size:12px;font-weight:700;padding:6px 12px;border-radius:var(--r-pill);background:var(--cardAlt);color:var(--subtext)}
+.tpl-actions button.use{background:var(--brandSoft);color:var(--brand)}
+
+/* ---------- auto-respuesta ---------- */
+.rule-card{background:var(--card);border:var(--hairline) solid var(--border);border-radius:var(--r-md);padding:14px;margin:0 20px 10px}
+.rule-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rule-name{font-size:15px;font-weight:700}
+.rule-pattern{font-size:13px;color:var(--brand);background:var(--brandSoft);padding:3px 10px;border-radius:var(--r-pill);display:inline-block;margin-top:8px}
+.rule-reply{font-size:13px;color:var(--subtext);margin-top:8px}
+
+/* ---------- historial ---------- */
+.hist-row{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:var(--hairline) solid var(--border)}
+.hist-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hist-main{flex:1;min-width:0}
+.hist-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-msg{font-size:12px;color:var(--subtext);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-time{font-size:11px;color:var(--muted);flex-shrink:0}
+
+/* ---------- misc ---------- */
+.divider{height:1px;background:var(--border);margin:8px 20px}
+.pill-hint{font-size:12px;color:var(--muted);text-align:center;padding:8px 20px 16px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- ================= SPLASH (SplashScreen 543812: bg #4F46E5, anillos, 3 dots) ================= -->
+  <div id="splash" style="background:#4F46E5">
+    <div class="splash-rings">
+      <span class="ring r1"></span><span class="ring r2"></span>
+    </div>
+    <div class="splash-core">
+      <svg width="132" height="132" viewBox="0 0 128 128" id="splashMark" style="filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))"></svg>
+      <div class="splash-word">Sendly</div>
+      <div class="splash-tag">Tus mensajes, a tu tiempo</div>
+    </div>
+    <div class="splash-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ================= LOCK (LockScreen 544465) ================= -->
+  <div id="lock">
+    <div class="logo" style="flex-direction:column;gap:0;margin-bottom:32px">
+      <svg width="72" height="72" viewBox="0 0 128 128" class="mark"></svg>
+      <div class="text-row" style="margin-top:10px"><span class="name" style="font-size:26px">Sendly</span><span class="brand-dot" style="width:7px;height:7px"></span></div>
+    </div>
+    <div style="width:56px;height:56px;border-radius:28px;background:var(--brandSoft);display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8">
+        <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+    </div>
+    <div style="font-size:20px;font-weight:800;text-align:center">Sendly está bloqueado</div>
+    <div style="font-size:14px;color:var(--subtext);text-align:center;line-height:20px;margin-top:8px;margin-bottom:24px">Usa tu huella o rostro para continuar.</div>
+    <button class="btn primary" style="max-width:300px" onclick="unlockApp()">Desbloquear</button>
+  </div>
+
+  <!-- ================= TAB: PROGRAMADOS ================= -->
+  <section class="screen active" id="screen-schedules">
+    <div class="app-header">
+      <div class="logo">
+        <svg class="mark" width="34" height="34" viewBox="0 0 128 128"></svg>
+        <div class="text-row"><span class="name" style="font-size:22px">Sendly</span><span class="brand-dot" style="width:6px;height:6px"></span></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="go('history')" aria-label="Historial">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+        <button class="engine-pill" id="enginePill" onclick="go('settings')">
+          <span class="engine-dot"></span><span id="engineText">Motor Activo</span>
+        </button>
+      </div>
+    </div>
+    <div style="padding:4px 20px 4px">
+      <h1 class="h-title">Programados</h1>
+      <p class="h-sub">Tus mensajes de WhatsApp listos para enviarse solos.</p>
+    </div>
+
+    <!-- tarjeta modo campaña -->
+    <div class="card pressable banner" id="campaignBanner" onclick="go('campaign')">
+      <span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+      <div>
+        <div class="b-title">Modo campaña</div>
+        <div class="b-sub" id="campaignSub">0 envíos en cola</div>
+      </div>
+      <span class="b-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+    </div>
+
+    <!-- banner automatización -->
+    <div class="card pressable banner warn hidden" id="autoBanner" onclick="go('settings')">
+      <span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+      <div>
+        <div class="b-title">Falta activar la automatización</div>
+        <div class="b-sub">Activa el servicio de accesibilidad para poder enviar. Toca para configurar.</div>
+      </div>
+    </div>
+
+    <!-- chips de filtro -->
+    <div class="chips" id="filterChips"></div>
+
+    <!-- lista -->
+    <div id="scheduleList"></div>
+
+    <button class="fab" onclick="openComposer()" aria-label="Nuevo mensaje">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </section>
+
+  <!-- ================= TAB: CALENDARIO ================= -->
+  <section class="screen" id="screen-calendar">
+    <div class="app-header"><div class="logo"><div class="text-row"><span class="name" style="font-size:22px">Sendly</span><span class="brand-dot" style="width:6px;height:6px"></span></div></div></div>
+    <div style="padding:4px 20px 8px"><h1 class="h-title">Calendario</h1></div>
+    <div class="cal-nav">
+      <button class="icon-btn" onclick="calMove(-1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="m-name" id="calMonth"></div>
+      <button class="icon-btn" onclick="calMove(1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="cal-grid" id="calHead"></div>
+    <div class="cal-grid" id="calGrid" style="margin-top:4px"></div>
+    <div style="padding:16px 20px 4px;font-size:13px;font-weight:700;color:var(--subtext)" id="calSelLabel"></div>
+    <div id="calList"></div>
+    <div class="pill-hint">Toca un día para ver sus mensajes</div>
+  </section>
+
+  <!-- ================= TAB: AUTO-RESPUESTA ================= -->
+  <section class="screen" id="screen-autoreply">
+    <div class="app-header"><div class="logo"><div class="text-row"><span class="name" style="font-size:22px">Sendly</span><span class="brand-dot" style="width:6px;height:6px"></span></div></div></div>
+    <div style="padding:4px 20px 8px">
+      <h1 class="h-title">Auto-respuesta</h1>
+      <p class="h-sub">Responde solo cuando llegue un mensaje con esas palabras.</p>
+    </div>
+    <div id="ruleList"></div>
+    <div style="padding:8px 20px">
+      <button class="btn primary" onclick="openRuleEditor()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva regla
+      </button>
+    </div>
+    <div class="pill-hint" id="autoReplyHint"></div>
+  </section>
+
+  <!-- ================= TAB: PLANTILLAS ================= -->
+  <section class="screen" id="screen-templates">
+    <div class="app-header"><div class="logo"><div class="text-row"><span class="name" style="font-size:22px">Sendly</span><span class="brand-dot" style="width:6px;height:6px"></span></div></div></div>
+    <div style="padding:4px 20px 8px">
+      <h1 class="h-title">Plantillas</h1>
+      <p class="h-sub">Mensajes reutilizables con placeholders.</p>
+    </div>
+    <div id="templateList"></div>
+    <div style="padding:8px 20px">
+      <button class="btn primary" onclick="openTemplateEditor()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva plantilla
+      </button>
+    </div>
+    <div class="pill-hint">Placeholders: {nombre} · {primer_nombre} · {hora} · {fecha} · {dia}</div>
+  </section>
+
+  <!-- ================= TAB: AJUSTES ================= -->
+  <section class="screen" id="screen-settings">
+    <div class="app-header"><div class="logo"><div class="text-row"><span class="name" style="font-size:22px">Sendly</span><span class="brand-dot" style="width:6px;height:6px"></span></div></div></div>
+    <div style="padding:4px 20px 12px"><h1 class="h-title">Ajustes</h1></div>
+    <div id="settingsBody"></div>
+  </section>
+
+  <!-- ================= PANTALLAS APILADAS ================= -->
+  <section class="screen" id="screen-history">
+    <div class="app-header" style="gap:10px">
+      <button class="icon-btn" onclick="back()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="flex:1"></div>
+      <button class="icon-btn" style="background:var(--brandSoft);color:var(--brand)" onclick="go('stats')" aria-label="Estadísticas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
+      </button>
+      <button class="icon-btn" style="background:var(--dangerSoft);color:var(--danger)" onclick="clearHistory()" aria-label="Vaciar historial">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </button>
+    </div>
+    <div style="padding:0 20px 8px">
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.6px">Historial</div>
+      <div style="font-size:15px;color:var(--subtext);margin-top:2px">Resultado de cada envío y de cada destinatario.</div>
+    </div>
+    <div style="padding:0 20px 12px;position:relative">
+      <input class="input" id="histSearch" placeholder="Buscar por mensaje o destinatario" oninput="renderHistory()" style="padding-left:38px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:34px;top:13px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <div class="chips" id="histChips"></div>
+    <div id="histList"></div>
+  </section>
+
+  <section class="screen" id="screen-stats">
+    <div class="app-header" style="gap:10px">
+      <button class="icon-btn" onclick="back()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="flex:1"></div>
+    </div>
+    <div style="padding:0 20px 8px">
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.6px">Estadísticas</div>
+      <div style="font-size:15px;color:var(--subtext);margin-top:2px">Rendimiento de tus envíos y respuestas.</div>
+    </div>
+    <div id="statsBody"></div>
+  </section>
+
+  <section class="screen" id="screen-campaign">
+    <div class="app-header" style="gap:10px">
+      <button class="icon-btn" onclick="back()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="flex:1"></div>
+    </div>
+    <div style="padding:0 20px 8px">
+      <div style="font-size:30px;font-weight:800;letter-spacing:-.6px">Modo campaña</div>
+      <div style="font-size:15px;color:var(--subtext);margin-top:2px">Pausa toda la cola o reanúdala de forma escalonada.</div>
+    </div>
+    <div id="campaignBody"></div>
+  </section>
+
+  <!-- ================= COMPOSITOR (modal) ================= -->
+  <div class="overlay" id="composerOverlay">
+    <div class="sheet" id="composerSheet"></div>
+  </div>
+
+  <!-- ================= EDITOR GENÉRICO (plantillas/reglas) ================= -->
+  <div class="overlay" id="editorOverlay">
+    <div class="sheet" id="editorSheet"></div>
+  </div>
+
+  <!-- ================= ALERTA ================= -->
+  <div class="overlay center" id="alertOverlay">
+    <div class="sheet" style="padding:20px" id="alertSheet"></div>
+  </div>
+
+  <!-- ================= TAB BAR ================= -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="schedules" onclick="switchTab('schedules')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>
+      <span>Programados</span>
+    </button>
+    <button class="tab" data-tab="calendar" onclick="switchTab('calendar')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+      <span>Calendario</span>
+    </button>
+    <button class="tab" data-tab="autoreply" onclick="switchTab('autoreply')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+      <span>Auto-respuesta</span>
+    </button>
+    <button class="tab" data-tab="templates" onclick="switchTab('templates')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+      <span>Plantillas</span>
+    </button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ============================================================
+   MODELO DE DATOS (extraído de data/*.java de la APK)
+   Schedule: id, title?, message, recipients[], scheduledAt,
+             status(pending|sent|failed|cancelled|retrying),
+             repeatType(none|daily|weekdays|weekly|monthly),
+             repeatDay, repeatUntil, retryAt, retryCount,
+             followUpOf, followUpMinutes, results[], errorReason
+   ============================================================ */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('sendly:'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('sendly:'+k, JSON.stringify(v)); }
+};
+
+const state = {
+  tab: 'schedules',
+  stack: [],
+  filter: 'all',
+  histFilter: 'all',
+  schedules: LS.get('schedules', []),
+  templates: LS.get('templates', []),
+  rules: LS.get('rules', []),
+  settings: Object.assign({
+    theme: 'auto',            // auto | light | dark
+    language: 'es',
+    biometricLock: false,
+    pin: '',
+    automationReady: true,    // simulado en web
+    antiBan: { enabled:true, dailyLimit:100, minGapMs:2000, maxGapMs:5000 },  // AntiBanStore.get() defaults
+    behavior: { returnToPreviousApp:true, biometricLock:false, randomWindowMinutes:0, typingPause:true }
+  }, LS.get('settings', {})),
+  campaign: LS.get('campaign', { paused:false, queue:[] }),
+  history: LS.get('history', [])
+};
+
+function save(){
+  LS.set('schedules', state.schedules);
+  LS.set('templates', state.templates);
+  LS.set('rules', state.rules);
+  LS.set('settings', state.settings);
+  LS.set('campaign', state.campaign);
+  LS.set('history', state.history);
+}
+
+/* ---------- tema (useTheme: light/dark por ColorScheme) ---------- */
+function applyTheme(){
+  const t = state.settings.theme;
+  const dark = t==='dark' || (t==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark?'dark':'light');
+  const mc = document.querySelector('meta[name="theme-color"]');
+  if(mc) mc.setAttribute('content', dark? '#0B0C10' : '#F5F6FA');
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+/* ---------- i18n (diccionario ES→EN recuperado del bundle) ---------- */
+const I18N = {"No":"No","Sí":"Yes","Cancelar":"Cancel","Eliminar":"Delete","Guardar":"Save","Cerrar":"Close","Listo":"Done","Editar":"Edit","Añadir":"Add","Probar":"Test","Error inesperado":"Unexpected error","Inténtalo de nuevo.":"Try again.","No se pudo guardar":"Could not save","No se pudo verificar":"Could not verify","No se pudo exportar":"Could not export","No se pudo importar":"Could not import","No se pudo leer el respaldo":"Could not read the backup","Archivo inválido":"Invalid file","Guardado":"Saved","Todos":"All","Enviados":"Sent","Fallidos":"Failed","Cancelados":"Cancelled","Programados":"Scheduled","Calendario":"Calendar","Auto-respuesta":"Auto-reply","Plantillas":"Templates","Ajustes":"Settings","Enviado":"Sent","Falló":"Failed","Cancelado":"Cancelled","Programado":"Scheduled","Reintentando":"Retrying","Pendiente":"Pending","Reprogramar":"Reschedule","Sendly solo funciona en Android":"Sendly only works on Android","La automatización de WhatsApp requiere el servicio nativo de Android.":"WhatsApp automation requires the Android native service.","Tus mensajes, a tu tiempo":"Your messages, on your time","MENSAJERÍA AUTOMÁTICA":"AUTOMATIC MESSAGING","Sendly está bloqueado":"Sendly is locked","Usa tu huella o rostro para continuar.":"Use your fingerprint or face to continue.","Desbloquear":"Unlock","Esta decisión es bajo tu propio riesgo.":"This decision is at your own risk.","Motor Activo":"Engine active","Tus mensajes de WhatsApp listos para enviarse solos.":"Your WhatsApp messages ready to send themselves.","Modo campaña":"Campaign mode","Envíos pausados · toca para gestionar":"Sends paused · tap to manage","{count} envíos en cola":"{count} sends queued","Falta activar la automatización":"Automation is not enabled","Activa el servicio de accesibilidad para poder enviar. Toca para configurar.":"Enable the accessibility service to send. Tap to configure.","Sin mensajes programados":"No scheduled messages","Sin mensajes {label}":"No {label} messages","Pulsa el botón + para crear tu primer mensaje.":"Tap + to create your first message.","No tienes mensajes con este estado actualmente.":"You have no messages with this status right now.","Diario":"Daily","Días laborables":"Weekdays","Semanal":"Weekly","Mensual":"Monthly","Se repite":"Repeats","· hasta {date}":"· until {date}","Reintento: {date}":"Retry: {date}","{sent}/{total} enviados":"{sent}/{total} sent","Motivo: {reason}":"Reason: {reason}"," · {count} reintento(s)":" · {count} retry(ies)","Cancelar envío":"Cancel send","Este mensaje forma parte de una serie. ¿Qué quieres cancelar?":"This message is part of a series. What do you want to cancel?","Solo esta vez":"This occurrence only","Detener serie":"Stop series","¿Eliminar este mensaje?":"Delete this message?","Nuevo mensaje":"New message","Editar mensaje":"Edit message","Reprogramar mensaje":"Reschedule message","DESTINATARIOS":"RECIPIENTS","Aún no has añadido destinatarios.":"You have not added recipients yet.","Añadir destinatario":"Add recipient","Mensaje":"Message","Escribe el mensaje…  Puedes usar {{nombre}}, {{fecha}}, {{hora}}":"Write the message… You can use {{nombre}}, {{fecha}}, {{hora}}","Adjuntar archivo":"Attach file","CUÁNDO ENVIAR":"WHEN TO SEND","En 5 min":"In 5 min","En 1 hora":"In 1 hour","En 30 min":"In 30 min","Hoy 20:00":"Today 20:00","Mañana 09:00":"Tomorrow 09:00","Fecha y hora":"Date and time","REPETICIÓN":"REPEAT","No se repite":"Does not repeat","Repetir hasta":"Repeat until","Sin fin":"No end","SI FALLA EL ENVÍO":"IF SENDING FAILS","Sin reintentos":"No retries","Reintentar 2 veces":"Retry twice","SI NO RESPONDE":"IF THEY DO NOT REPLY","Seguimiento si no responde":"Follow up if no reply","Envía un segundo mensaje si el contacto no contesta.":"Send a second message if the contact does not answer.","Esperar antes de enviarlo":"Wait before sending it","1 hora":"1 hour","6 horas":"6 hours","24 horas":"24 hours","2 días":"2 days","3 días":"3 days","Mensaje de seguimiento":"Follow-up message","Ej: Hola {{nombre}}, ¿pudiste ver mi mensaje anterior?":"E.g. Hi {{nombre}}, did you see my previous message?","Se cancela automáticamente si el contacto responde antes (requiere acceso a notificaciones). Solo se envía a quienes recibieron el mensaje original.":"It is cancelled automatically if the contact replies first (requires notification access). It is only sent to those who received the original message.","Este mensaje es un seguimiento automático. Se cancelará si el contacto responde antes.":"This message is an automatic follow-up. It will be cancelled if the contact replies first.","Falta el seguimiento":"Missing follow-up","Escribe el mensaje que se enviará si el contacto no responde.":"Write the message that will be sent if the contact does not reply.","Seguimiento":"Follow-up","Con seguimiento":"With follow-up","Prioridad":"Priority","Solo afecta el orden al reanudar una campaña.":"Only affects the order when resuming a campaign.","Alta":"High","Normal":"Normal","Baja":"Low","Guardar cambios":"Save changes","Programar envío":"Schedule send","Faltan destinatarios":"Missing recipients","Añade al menos un contacto, grupo o número.":"Add at least one contact, group or number.","Falta el mensaje":"Missing message","Escribe un texto o adjunta un archivo.":"Write a message or attach a file.","Hora inválida":"Invalid time","Elige un momento en el futuro.":"Choose a future time.","Fecha de fin inválida":"Invalid end date","La repetición debe terminar después del primer envío.":"The repeat must end after the first send.","No se pudo programar":"Could not schedule","Contactos del teléfono":"Phone contacts","Elige uno o varios de tu agenda":"Choose one or more from your contacts","Contacto de WhatsApp":"WhatsApp contact","Toca el chat dentro de WhatsApp":"Tap the chat inside WhatsApp","Grupo de WhatsApp":"WhatsApp group","Toca el grupo dentro de WhatsApp":"Tap the group inside WhatsApp","Escribir un número":"Enter a number","Introduce el teléfono manualmente":"Enter the phone number manually","Listas guardadas":"Saved lists","Añade varios destinatarios de una vez":"Add multiple recipients at once","Guardar selección como lista":"Save selection as list","{count} destinatario":"{count} recipient","{count} destinatarios":"{count} recipients","Toca una lista para añadir todos sus destinatarios.":"Tap a list to add all its recipients.","Aún no tienes listas guardadas. Añade destinatarios y usa “Guardar selección como lista”.":"You have no saved lists yet. Add recipients and use “Save selection as list”.","Guardar selección actual":"Save current selection","Importar CSV":"Import CSV","Renombrar lista":"Rename list","Importar lista CSV":"Import CSV list","Guardar lista":"Save list"," · Formato: nombre, teléfono con código de país.":" · Format: name, phone with country code."," en esta lista.":" in this list.","Ej. Clientes, equipo, familia":"e.g. Clients, team, family","Guardar nombre":"Save name","Crear lista":"Create list","CSV sin contactos":"CSV with no contacts","No se encontraron teléfonos válidos. Usa el formato: nombre, teléfono (con código de país).":"No valid phone numbers found. Use: name, phone (with country code).","No se pudo importar el CSV":"Could not import the CSV","Lista vacía":"Empty list","No hay destinatarios para guardar.":"There are no recipients to save.","No se pudo guardar la lista":"Could not save the list","¿Eliminar «{name}»?":"Delete “{name}”?","AM/PM":"AM/PM","Horas":"Hours","Minutos":"Minutes","Desliza las ruedas para ajustar la hora y los minutos.":"Scroll the wheels to adjust the time.","Seleccionado":"Selected","Contactos ({count} elegidos)":"Contacts ({count} selected)","Buscar…":"Search…","Contacto":"Contact","Grupo":"Group","Número":"Number","No se pudo adjuntar":"Could not attach","Añadir destinatario [sheet]":"Add recipient","Nada este día":"Nothing this day","No hay mensajes programados para esta fecha.":"There are no messages scheduled for this date.","Responde automáticamente según palabras clave, horario y frecuencia.":"Reply automatically based on keywords, schedule and frequency.","Activa el acceso a notificaciones":"Enable notification access","Ve a Ajustes → Acceso a notificaciones y activa Sendly.":"Go to Settings → Notification access and enable Sendly.","Probar reglas":"Test rules","Mensaje de prueba":"Test message","Se usan las reglas guardadas.":"Saved rules are used.","Ej: hola, ¿cuánto cuesta?":"e.g. hi, how much is it?","Coincide con «{keywords}»":"Matches “{keywords}”","Dentro del horario activo":"Within active hours","Fuera del horario activo":"Outside active hours","No hay respuesta configurada para este horario.":"No reply configured for this time.","Ninguna regla coincide.":"No rule matches.","Contiene":"Contains","Exacta":"Exact","Empieza por":"Starts with","Regex":"Regex","Sin cooldown":"No cooldown","15 min":"15 min","1 h":"1 h","4 h":"4 h","Sin reglas":"No rules","Crea una regla para responder automáticamente.":"Create a rule to reply automatically.","Fuera de horario":"Outside hours","{count} días":"{count} days","Todo el día":"All day","Editar regla":"Edit rule","Nueva regla":"New rule","Palabras clave":"Keywords","Sepáralas con comas. Ej: precio, tarifa, cuánto cuesta":"Separate with commas. e.g. price, rate, how much","precio, horario, hola…":"price, hours, hello…","Tipo de coincidencia":"Match type","Respuesta":"Reply","Puedes usar {nombre}, {primer_nombre}, {hora}, {fecha} y {dia}":"You can use {nombre}, {primer_nombre}, {hora}, {fecha} and {dia}","Escribe la respuesta automática…":"Write the automatic reply…","Horario activo":"Active hours","Desde":"From","Hasta":"To","Usar todo el día":"Use all day","Días activos":"Active days","Espera entre respuestas al mismo contacto":"Cooldown per contact","Respuesta fuera de horario (opcional)":"Out-of-hours reply (optional)","Si está vacía, no se responde fuera del horario configurado.":"If empty, no reply is sent outside the configured hours.","Ej: Gracias por escribir. Te atenderemos en horario de oficina.":"e.g. Thanks for writing. We will reply during office hours.","Faltan datos":"Missing data","Escribe al menos una palabra clave y la respuesta.":"Write at least one keyword and the reply.","Regex inválida":"Invalid regex","El patrón «{pattern}» no es válido.":"The pattern “{pattern}” is not valid.","No se pudo probar":"Could not test","Eliminar regla":"Delete rule","¿Eliminar la regla «{keywords}»?":"Delete rule “{keywords}”?","Hora de inicio":"Start time","Hora de fin":"End time","Mensajes reutilizables con datos que se rellenan solos al enviar.":"Reusable messages with data filled in automatically when sending.","Ponle un nombre y escribe el contenido.":"Give it a name and write the content.","Eliminar plantilla":"Delete template","Sin plantillas":"No templates","Crea una plantilla con datos como {{nombre}} o {{fecha}}.":"Create a template with data like {{nombre}} or {{fecha}}.","Editar plantilla":"Edit template","Nueva plantilla":"New template","Nombre":"Name","Ej: Recordatorio de cita":"e.g. Appointment reminder","Contenido":"Content","Hola {{nombre}}, te recuerdo tu cita el {{fecha}} a las {{hora}}.":"Hi {{nombre}}, this is a reminder of your appointment on {{fecha}} at {{hora}}.","Insertar dato:":"Insert field:","Ajustes del Sistema":"System settings","Activa los permisos necesarios para que el envío funcione de forma fiable.":"Enable the permissions needed for sending to work reliably.","Servicio de accesibilidad":"Accessibility service","Permite enviar los mensajes por ti":"Lets Sendly send messages for you","Acceso a notificaciones":"Notification access","Necesario para la auto-respuesta":"Required for auto-reply","Mostrar sobre otras apps":"Display over other apps","Permite abrir WhatsApp desde segundo plano":"Lets Sendly open WhatsApp from the background","Alarmas exactas":"Exact alarms","Envío a la hora exacta programada":"Send at the exact scheduled time","Sin optimización de batería":"No battery optimization","Evita que el sistema detenga los envíos":"Prevents the system from stopping sends","Notificaciones":"Notifications","Avisos cuando un mensaje se envía o falla":"Alerts when a message is sent or fails","Volver a comprobar":"Check again","Protección anti-bloqueo":"Anti-ban protection","Límite diario y pausas":"Daily limit and delays","Reduce el riesgo de bloqueo de WhatsApp.":"Reduces the risk of a WhatsApp ban.","Máximo de envíos por día":"Maximum sends per day","Pausa entre destinatarios":"Delay between recipients","Se enviarán como máximo {count} mensajes al día con pausas de {min}–{max} s entre destinatarios.":"Up to {count} messages per day with {min}–{max} s delays between recipients.","Protección desactivada. Sin límite diario ni pausas el riesgo de bloqueo es mayor. Bajo tu propio riesgo.":"Protection disabled. Without a daily limit or delays the risk of a ban is higher. At your own risk.","Esta protección reduce el riesgo, pero no lo elimina. Úsala bajo tu propio riesgo.":"This protection reduces the risk but does not eliminate it. Use at your own risk.","Desactivar protección":"Disable protection","Sin límite diario ni pausas entre envíos aumenta el riesgo de que WhatsApp bloquee tu cuenta. Esta decisión es bajo tu propio riesgo.":"Without a daily limit or delays, WhatsApp is more likely to ban your account. This decision is at your own risk.","Desactivar":"Disable","Desbloqueo automático":"Automatic unlock","Código configurado":"Code configured","Sin código configurado":"No code configured","Guarda tu PIN o contraseña para que Sendly pueda desbloquear el teléfono automáticamente (incluso si tienes reconocimiento facial o huella activa) y enviar tus mensajes.":"Save your PIN or password so Sendly can unlock the phone automatically (even with face or fingerprint unlock enabled) and send your messages.","PIN":"PIN","Contraseña":"Password","Tu PIN (solo números)":"Your PIN (numbers only)","Tu contraseña":"Your password","Guardar código":"Save code","Código vacío":"Empty code","Escribe tu PIN o contraseña.":"Enter your PIN or password.","Tu PIN o contraseña se guardó en el dispositivo para el desbloqueo automático.":"Your PIN or password was saved on the device for automatic unlock.","Comportamiento":"Behavior","Humanización":"Humanization","Pausa humana al escribir":"Human typing pause","Espera unos segundos según el largo del mensaje antes de pulsar Enviar.":"Wait a few seconds based on message length before tapping Send.","Ventana de envío aleatoria":"Random send window","El mensaje se envía en un momento aleatorio dentro de esta ventana, en vez de a la hora exacta.":"The message is sent at a random moment inside this window instead of at the exact time.","Los reintentos mantienen su propia programación. No afecta a la auto-respuesta.":"Retries keep their own schedule. It does not affect auto-reply.","Volver a la app anterior":"Return to previous app","Después de enviar, intenta regresar a la aplicación que estaba abierta.":"After sending, try to return to the app that was open.","Bloqueo biométrico":"Biometric lock","Pide huella o rostro al abrir Sendly.":"Require fingerprint or face to open Sendly.","Configura una huella o rostro en el sistema para usar el bloqueo.":"Set up a fingerprint or face in the system to use the lock.","Datos y respaldo":"Data and backup","Guarda envíos, reglas, plantillas y listas en un archivo JSON, o restáuralos desde uno.":"Save sends, rules, templates and lists to a JSON file, or restore them from one.","Exportar":"Export","Importar":"Import","Importar en modo “Reemplazar” borra los datos actuales y deja solo los del respaldo.":"Importing in “Replace” mode deletes current data and keeps only the backup.","Respaldo exportado":"Backup exported","Guardado como {name}.":"Saved as {name}.","No se pudo exportar el respaldo":"Could not export the backup","No se pudo importar el respaldo":"Could not import the backup","Importar respaldo":"Import backup","¿Cómo quieres importar los datos?":"How do you want to import the data?","Combinar":"Merge","Reemplazar":"Replace","Respaldo importado":"Backup imported","{schedules} envíos, {rules} reglas, {templates} plantillas y {lists} listas.":"{schedules} sends, {rules} rules, {templates} templates and {lists} lists.","Sendly automatiza WhatsApp en tu propio teléfono. Automatizar WhatsApp puede ir contra sus términos de servicio; úsalo de forma responsable y solo con tu cuenta.":"Sendly automates WhatsApp on your own phone. Automating WhatsApp may violate its terms of service; use it responsibly and only with your account.","v1.9.0 · Automatización Segura para WhatsApp":"v1.9.0 · Secure WhatsApp Automation","Historial":"History","Resultado de cada envío y de cada destinatario.":"Result of each send and each recipient.","Buscar por mensaje o destinatario":"Search by message or recipient","Sin resultados":"No results","Sin historial":"No history","Prueba con otro mensaje o destinatario.":"Try another message or recipient.","Aquí verás los envíos completados, fallidos o cancelados.":"Here you will see completed, failed or cancelled sends.","Vaciar historial":"Clear history","Se eliminarán los envíos enviados, fallidos y cancelados. Los pendientes se conservan.":"Sent, failed and cancelled sends will be deleted. Pending ones are kept.","Vaciar":"Clear","{sent} enviados{failed}":"{sent} sent{failed}"," · {count} fallidos":" · {count} failed","Estadísticas":"Statistics","Rendimiento de tus envíos y respuestas.":"Performance of your sends and replies.","7 días":"7 days","30 días":"30 days","Todo":"All","Éxito por envío":"Success per send","Éxito por mensaje":"Success per message","envíos":"sends","de":"of","Últimos 7 días":"Last 7 days","Mejores horas":"Best hours","Aún no hay envíos registrados.":"No sends recorded yet.","envío":"send","Resumen":"Summary","Envíos cancelados":"Cancelled sends","Mensajes enviados":"Messages sent","Mensajes fallidos":"Messages failed","Sin estadísticas todavía":"No statistics yet","Cuando completes envíos, aquí verás tu rendimiento.":"Once you complete sends, your performance will appear here.","Respuestas":"Replies","Borrar":"Delete","Tasa de respuesta":"Response rate","Tiempo medio":"Average time","en responder":"to reply","Mensajes recibidos":"Messages received","Contactos que más escriben":"Contacts who write the most","mensaje":"message","mensajes":"messages","respuesta":"reply","respuestas":"replies","Cuándo te responden":"When they reply","Aún no hay respuestas registradas.":"No replies recorded yet.","Aún no hay respuestas registradas. Activa el acceso a notificaciones para medirlas.":"No replies recorded yet. Enable notification access to measure them.","Borrar respuestas":"Delete replies","Se eliminarán las respuestas registradas y sus estadísticas. Los envíos no se modifican.":"Recorded replies and their statistics will be deleted. Sends are not modified.","<1 min":"<1 min","Pausa toda la cola o reanúdala de forma escalonada.":"Pause the whole queue or resume it in a staggered way.","Campaña pausada":"Campaign paused","Campaña activa":"Campaign active","Los envíos que lleguen se aplazarán.":"Incoming sends will be postponed.","{count} envío pendiente":"{count} send pending","{count} envíos pendientes":"{count} sends pending","Reanudar cola":"Resume queue","La pausa se aplica al siguiente envío; un lote que ya esté en curso puede terminar.":"The pause applies to the next send; a batch already in progress may finish.","Intervalo al reanudar":"Resume interval","Los envíos aplazados se reprograman uno detrás de otro con esta separación para evitar ráfagas al reanudar.":"Postponed sends are rescheduled one after another with this separation to avoid bursts.","10 s":"10 s","30 s":"30 s","1 min":"1 min","2 min":"2 min","Tamaño de lote":"Batch size","Sin límite":"No limit","Pausa entre lotes":"Pause between batches","5 min":"5 min","10 min":"10 min","30 min":"30 min","Cola de envíos":"Send queue","Cola vacía":"Empty queue","No hay envíos pendientes ahora mismo.":"There are no pending sends right now.","Aplazado":"Postponed","y {count} más…":"and {count} more…","Permiso necesario":"Permission required","Concede acceso a contactos para poder elegirlos.":"Allow access to contacts to choose them.","No se pudieron cargar los contactos":"Could not load contacts","No se pudo abrir WhatsApp":"Could not open WhatsApp","Revisa que WhatsApp esté instalado y el servicio de accesibilidad activo.":"Check that WhatsApp is installed and the accessibility service is active.","Lista importada":"Imported list","Eliminar lista":"Delete list","No hay contactos para mostrar.":"No contacts to show.","No tienes plantillas. Créalas en la pestaña «Plantillas» y podrás insertarlas aquí.":"You have no templates. Create them in the “Templates” tab to insert them here.","Hora":"Time","Añadir regla":"Add rule","min":"min","h":"h","Automatización Segura para WhatsApp":"Secure WhatsApp Automation","Error al guardar la protección.":"Could not save protection.","Idioma":"Language","Automático":"Automatic","Español":"Spanish","La app se reiniciará para aplicar el idioma.":"The app will restart to apply the language.","Aplicar":"Apply"};
+function tr(k){ if(state.settings.language==='en' && I18N[k]) return I18N[k]; return k; }
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const uid = () => 's_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function fmtDateTime(ts){
+  const d = new Date(ts);
+  return d.toLocaleDateString('es',{day:'2-digit',month:'short'})+', '+
+         d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+}
+function fmtDateShort(ts){
+  return new Date(ts).toLocaleDateString('es',{day:'2-digit',month:'short',year:'numeric'});
+}
+const STATUS_LABEL = {pending:'Programado', retrying:'Reintentando', sent:'Enviado', failed:'Falló', cancelled:'Cancelado'};
+const REPEAT_LABEL = {daily:'Diario', weekdays:'Días laborables', weekly:'Semanal', monthly:'Mensual'};
+
+/* ---------- navegación ---------- */
+const TABS = ['schedules','calendar','autoreply','templates','settings'];
+function switchTab(tab){
+  state.tab = tab; state.stack = [];
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#screen-'+tab).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  $('#tabbar').classList.remove('hidden');
+  render();
+}
+function go(name){
+  state.stack.push(state.tab);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#screen-'+name).classList.add('active');
+  $('#tabbar').classList.toggle('hidden', TABS.includes(name));
+  renderScreen(name);
+}
+function back(){
+  const prev = state.stack.pop() || state.tab;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#screen-'+prev).classList.add('active');
+  $('#tabbar').classList.toggle('hidden', TABS.includes(prev));
+  render();
+}
+function renderScreen(name){
+  if(name==='history') renderHistory();
+  if(name==='stats') renderStats();
+  if(name==='campaign') renderCampaign();
+}
+
+/* ---------- render general ---------- */
+function render(){
+  applyTheme();
+  if(state.tab==='schedules') renderSchedules();
+  if(state.tab==='calendar') renderCalendar();
+  if(state.tab==='autoreply') renderRules();
+  if(state.tab==='templates') renderTemplates();
+  if(state.tab==='settings') renderSettings();
+  if(state.stack[state.stack.length-1]==='history') renderHistory();
+  if(state.stack[state.stack.length-1]==='stats') renderStats();
+  if(state.stack[state.stack.length-1]==='campaign') renderCampaign();
+}
+
+/* ============================================================
+   PANTALLA PROGRAMADOS (SchedulesScreen)
+   ============================================================ */
+function statusOf(s){
+  if(s.retryAt && s.retryAt>0 && s.status==='pending') return 'retrying';
+  return s.status;
+}
+function renderSchedules(){
+  // pill del motor
+  const ready = state.settings.automationReady;
+  $('#enginePill').classList.toggle('off', !ready);
+  $('#engineText').textContent = ready ? 'Motor Activo' : 'Ajustes';
+  $('#autoBanner').classList.toggle('hidden', ready);
+  // banner campaña
+  const q = state.campaign.queue.length;
+  $('#campaignSub').textContent = state.campaign.paused
+    ? 'Envíos pausados · toca para gestionar'
+    : (q + ' envíos en cola');
+  $('#campaignBanner').style.borderColor = state.campaign.paused ? 'var(--warning)' : 'var(--border)';
+
+  // chips
+  const counts = {all:state.schedules.length, pending:0, sent:0, failed:0, cancelled:0};
+  state.schedules.forEach(s=>{ const st=statusOf(s); if(counts[st]!=null) counts[st]++; });
+  const chips = [['all','Todos'],['pending','Programados'],['sent','Enviados'],['failed','Fallidos'],['cancelled','Cancelados']];
+  $('#filterChips').innerHTML = chips.map(([k,label])=>
+    `<button class="chip ${state.filter===k?'active':''}" onclick="setFilter('${k}')">
+       ${label}<span class="count">${counts[k]||0}</span></button>`).join('');
+
+  // lista
+  const list = state.schedules
+    .filter(s=> state.filter==='all' || statusOf(s)===state.filter)
+    .sort((a,b)=> (a.scheduledAt||0)-(b.scheduledAt||0));
+  if(!list.length){
+    const label = {all:'programados',pending:'programados',sent:'enviados',failed:'fallidos',cancelled:'cancelados'}[state.filter];
+    $('#scheduleList').innerHTML = `<div class="empty">
+      <div class="e-title">${state.filter==='all'?'Sin mensajes programados':'Sin mensajes '+label}</div>
+      <div class="e-sub">${state.filter==='all'?'Pulsa el botón + para crear tu primer mensaje.':'No tienes mensajes con este estado actualmente.'}</div>
+    </div>`;
+    return;
+  }
+  $('#scheduleList').innerHTML = list.map(s=>scheduleCard(s)).join('');
+  list.forEach(s=>attachSwipe(s.id));
+}
+function setFilter(f){ state.filter=f; renderSchedules(); }
+
+function scheduleCard(s){
+  const st = statusOf(s);
+  const names = s.recipients.map(r=>r.name||r.phone).join(', ');
+  const multi = s.recipients.length>1;
+  const retrying = st==='retrying';
+  const when = retrying ? 'Reintento: '+fmtDateTime(s.retryAt) : fmtDateTime(s.scheduledAt);
+  const sentCount = (s.results||[]).filter(r=>r.status==='sent').length;
+  let meta = `<span class="m-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      ${when}</span>`;
+  if((s.results||[]).length>1) meta += `<span class="m-item">${sentCount}/${s.results.length} enviados</span>`;
+  if(s.repeatType && s.repeatType!=='none')
+    meta += `<span class="m-item m-repeat">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      ${REPEAT_LABEL[s.repeatType]||'Se repite'}${s.repeatUntil?' · hasta '+fmtDateShort(s.repeatUntil):''}</span>`;
+  if(s.followUpOf || s.followUpMinutes>0)
+    meta += `<span class="m-item m-repeat">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      ${s.followUpOf?'Seguimiento':'Con seguimiento'}</span>`;
+  if(s.attachmentCount) meta += `<span class="m-item">📎 ${s.attachmentCount}</span>`;
+
+  const fail = st==='failed' && s.errorReason
+    ? `<div class="fail-box">Motivo: ${s.errorReason}${s.retryCount?' · '+s.retryCount+' reintento(s)':''}</div>` : '';
+
+  const pending = s.status==='pending';
+  return `<div class="swipe" id="sw-${s.id}">
+    <div class="swipe-actions">
+      ${pending?`<button style="background:var(--warningSoft);color:var(--warning)" onclick="cancelSchedule('${s.id}')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>Cancelar</button>`:''}
+      <button style="background:var(--brandSoft);color:var(--brand)" onclick="openComposer('${s.id}')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>${pending?'Editar':'Reprogramar'}</button>
+      <button style="background:var(--dangerSoft);color:var(--danger)" onclick="confirmDelete('${s.id}')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Eliminar</button>
+    </div>
+    <div class="swipe-fg" id="fg-${s.id}">
+      <div class="msg-top">
+        <div class="msg-names">${esc(names)}</div>
+        ${multi?`<span class="count-pill">${s.recipients.length}</span>`:''}
+        <span class="badge ${st}">${STATUS_LABEL[st]}</span>
+      </div>
+      <div class="msg-preview">${esc(s.message)}</div>
+      <div class="msg-meta">${meta}</div>
+      ${fail}
+    </div>
+  </div>`;
+}
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* SwipeableCard: solo deslizar a la IZQUIERDA abre acciones (84px por acción) */
+let openCard = null;
+function attachSwipe(id){
+  const fg = document.getElementById('fg-'+id);
+  if(!fg) return;
+  const wrap = document.getElementById('sw-'+id);
+  const actions = wrap.querySelector('.swipe-actions');
+  const openW = actions.children.length*84;
+  let startX=0, startY=0, dx=0, dragging=false, granted=false, base=0;
+  const setX = x => fg.style.transform = `translateX(${x}px)`;
+  fg.addEventListener('pointerdown', e=>{
+    if(e.target.closest('.swipe-actions')) return;
+    startX=e.clientX; startY=e.clientY; dx=0; dragging=true; granted=false;
+    base = openCard===id ? -openW : 0;
+    fg.classList.add('dragging'); fg.setPointerCapture(e.pointerId);
+  });
+  fg.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    const mx = e.clientX-startX, my = e.clientY-startY;
+    if(!granted){
+      if(Math.abs(mx)>10 && Math.abs(mx)>Math.abs(my)*1.4){ granted=true; }
+      else return;
+    }
+    dx = Math.max(-openW, Math.min(0, base+mx));
+    setX(dx);
+  });
+  const end = e=>{
+    if(!dragging) return; dragging=false;
+    fg.classList.remove('dragging');
+    if(!granted) return;
+    const x = dx;
+    if(x < -openW/2){ openCard=id; setX(-openW); }
+    else { if(openCard===id) openCard=null; setX(0); }
+  };
+  fg.addEventListener('pointerup', end);
+  fg.addEventListener('pointercancel', end);
+}
+
+/* ---------- acciones de tarjeta ---------- */
+function confirmDelete(id){
+  showAlert('Eliminar','¿Eliminar este mensaje?',[
+    {label:'No', cls:'secondary', fn:hideAlert},
+    {label:'Sí', cls:'danger', fn:()=>{
+      state.schedules = state.schedules.filter(s=>s.id!==id);
+      save(); hideAlert(); openCard=null; renderSchedules(); toast('Eliminado');
+    }}
+  ]);
+}
+function cancelSchedule(id){
+  const s = state.schedules.find(x=>x.id===id);
+  if(!s) return;
+  if(s.repeatType && s.repeatType!=='none'){
+    showAlert('Cancelar envío','Este mensaje forma parte de una serie. ¿Qué quieres cancelar?',[
+      {label:'No', cls:'secondary', fn:hideAlert},
+      {label:'Solo esta vez', cls:'secondary', fn:()=>{
+        s.status='cancelled'; s.repeatType='none'; save(); hideAlert(); openCard=null; renderSchedules();
+      }},
+      {label:'Detener serie', cls:'danger', fn:()=>{
+        state.schedules = state.schedules.filter(x=>x.id!==id && x.seriesId!==id);
+        save(); hideAlert(); openCard=null; renderSchedules();
+      }}
+    ]);
+  } else {
+    s.status='cancelled'; save(); openCard=null; renderSchedules(); toast('Cancelado');
+  }
+}
+function showAlert(title, msg, buttons){
+  $('#alertSheet').innerHTML =
+    `<div style="font-size:17px;font-weight:700;text-align:center">${esc(title)}</div>
+     <div style="font-size:14px;color:var(--subtext);text-align:center;margin:10px 0 18px">${esc(msg)}</div>
+     <div style="display:flex;flex-direction:column;gap:8px" id="alertBtns"></div>`;
+  const box = $('#alertBtns');
+  buttons.forEach(b=>{
+    const el = document.createElement('button');
+    el.className = 'btn '+b.cls; el.textContent = b.label; el.onclick = b.fn;
+    box.appendChild(el);
+  });
+  $('#alertOverlay').classList.add('show');
+}
+function hideAlert(){ $('#alertOverlay').classList.remove('show'); }
+</script>
+<script>
+/* ============================================================
+   SendlyIconMark — SVG 128×128 reconstruido del bundle
+   (rounded rect 6,6,116×116 rx32 + círculo punteado r44 +
+    ticks + paper-plane con gradiente índigo→verde + dot enviado)
+   ============================================================ */
+function logoSVG(dark){
+  const c = dark ? {
+    bg1:'#1A1D2B', bg2:'#1A1D2B', bd1:'#333952', bd2:'#1B1E2D',
+    w1:'#818CF8', w2:'#6366F1', w3:'#4F46E5',
+    f1:'#10B981', f2:'#34D399', k1:'#312E81', k2:'#1E1B4B',
+    track:'#818CF8', trackOp:.35, tick:'#475569', hlOp:.9,
+    dot:'#10B981', halo:'#34D399', haloOp:.6
+  } : {
+    bg1:'#FFFFFF', bg2:'#FFFFFF', bd1:'#D7DEEC', bd2:'#AEB9CE',
+    w1:'#4F46E5', w2:'#6366F1', w3:'#4338CA',
+    f1:'#0EA372', f2:'#10B981', k1:'#312E81', k2:'#1E1B4B',
+    track:'#6366F1', trackOp:.25, tick:'#94A3B8', hlOp:.75,
+    dot:'#0EA372', halo:'#10B981', haloOp:.4
+  };
+  const darkMode = document.documentElement.getAttribute('data-theme')==='dark';
+  return `
+  <defs>
+    <linearGradient id="lgbg" x1="6" y1="6" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.bg1}"/><stop offset="1" stop-color="${c.bg2}"/></linearGradient>
+    <linearGradient id="lgborder" x1="6" y1="6" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.bd1}"/><stop offset="1" stop-color="${c.bd2}"/></linearGradient>
+    <linearGradient id="lgwing" x1="24" y1="46" x2="102" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.w1}"/><stop offset=".6" stop-color="${c.w2}"/><stop offset="1" stop-color="${c.w3}"/></linearGradient>
+    <linearGradient id="lgfacet" x1="50" y1="68" x2="104" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.f1}"/><stop offset="1" stop-color="${c.f2}"/></linearGradient>
+    <linearGradient id="lgkeel" x1="40" y1="80" x2="70" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${c.k1}"/><stop offset="1" stop-color="${c.k2}"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="32" fill="url(#lgbg)" stroke="url(#lgborder)" stroke-width="2"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="${c.track}" stroke-opacity="${c.trackOp}" stroke-width="2" stroke-dasharray="5 7"/>
+  <circle cx="64" cy="20" r="2.5" fill="${c.tick}"/>
+  <circle cx="108" cy="64" r="2.5" fill="${c.tick}"/>
+  <circle cx="64" cy="108" r="2.5" fill="${c.tick}"/>
+  <circle cx="20" cy="64" r="2.5" fill="${c.track}"/>
+  <path d="M34 66 L96 30 L74 96 L60 74 Z" fill="url(#lgwing)"/>
+  <path d="M60 74 L96 30 L74 96 Z" fill="url(#lgfacet)"/>
+  <path d="M34 66 L60 74 L44 88 Z" fill="url(#lgkeel)"/>
+  <path d="M34 66 L96 30" stroke="#FFFFFF" stroke-opacity="${c.hlOp}" stroke-width="1.5" fill="none"/>
+  <circle cx="102" cy="23" r="7" fill="${c.halo}" fill-opacity="${c.haloOp}"/>
+  <circle cx="102" cy="23" r="4" fill="${c.dot}"/>`;
+}
+function paintLogos(){
+  const dark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.querySelectorAll('svg.mark').forEach(s=>{ s.innerHTML = logoSVG(dark); });
+  const sp = document.getElementById('splashMark');
+  if(sp) sp.innerHTML = logoSVG(true);   // SplashScreen usa variant 'dark'
+}
+
+/* ---------- splash: 2100ms luego fade 450ms (AppInner) ---------- */
+function initSplash(){
+  setTimeout(()=>{ $('#splash').classList.add('hide'); }, 2100);
+}
+
+/* ---------- lock (biometricLock) ---------- */
+function maybeLock(){
+  if(state.settings.biometricLock && state.settings.pin){
+    $('#lock').classList.add('show');
+    setTimeout(unlockApp, 350);  // authenticateBiometric simulado
+  }
+}
+function unlockApp(){ $('#lock').classList.remove('show'); }
+
+/* ============================================================
+   MOTOR DE ENVÍO SIMULADO (SendService / AlarmScheduler en web)
+   - tick cada 5s: envía lo programado cuyo tiempo llegó
+   - respeta anti-ban: dailyLimit, minGapMs entre envíos
+   ============================================================ */
+let lastSendAt = LS.get('lastSendAt', 0);
+let sendCountToday = LS.get('sendCountToday', {date:'', count:0});
+function engineTick(){
+  const now = Date.now();
+  const today = new Date().toDateString();
+  if(sendCountToday.date!==today) sendCountToday = {date:today, count:0};
+  const ab = state.settings.antiBan;
+  let changed = false;
+
+  state.schedules.forEach(s=>{
+    if(s.status!=='pending') return;
+    const due = (s.retryAt>0 ? s.retryAt : s.scheduledAt);
+    if(due>now) return;
+    if(ab.enabled){
+      if(sendCountToday.count >= ab.dailyLimit) return;
+      if(now-lastSendAt < ab.minGapMs) return;
+    }
+    // envío simulado: registra en history y marca enviado
+    s.results = s.results||[];
+    const batch = uid();
+    (s.recipients||[]).forEach(r=>{
+      const phone = r.phone || r.value;
+      const nm = r.name || phone;
+      s.results.push({phone, name:nm, status:'sent', at:now});
+      state.history.unshift({id:uid(), batch, name:nm, phone,
+        message:s.message, status:'sent', at:now,
+        repeat:s.repeatType||'none', repeatUntil:s.repeatUntil||0});
+    });
+    lastSendAt = now; sendCountToday.count++;
+    // recurrencia → próxima ocurrencia (Recurrence.nextOccurrence)
+    if(s.repeatType && s.repeatType!=='none' && (!s.repeatUntil || now < s.repeatUntil)){
+      s.scheduledAt = nextOccurrence(now, s.repeatType, s.repeatDay||0);
+      s.status='pending'; s.results=[];
+    } else {
+      s.status='sent';
+    }
+    changed = true;
+  });
+  if(changed){
+    LS.set('lastSendAt', lastSendAt); LS.set('sendCountToday', sendCountToday);
+    save(); render();
+  }
+}
+function nextOccurrence(from, type, day){
+  const d = new Date(from); d.setSeconds(0,0);
+  if(type==='daily'){ d.setDate(d.getDate()+1); }
+  else if(type==='weekly'){ d.setDate(d.getDate()+7); }
+  else if(type==='monthly'){ d.setMonth(d.getMonth()+1); }
+  else if(type==='weekdays'){
+    do{ d.setDate(d.getDate()+1); }while(d.getDay()===0||d.getDay()===6);
+  }
+  return d.getTime();
+}
+
+/* ---------- placeholders (Placeholders.java) ---------- */
+function applyPlaceholders(text, ctx){
+  const now = new Date();
+  const first = (ctx.name||'').split(' ')[0];
+  return text
+    .replace(/\{nombre\}/g, ctx.name||'')
+    .replace(/\{primer_nombre\}/g, first)
+    .replace(/\{hora\}/g, now.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))
+    .replace(/\{fecha\}/g, now.toLocaleDateString('es',{day:'2-digit',month:'long',year:'numeric'}))
+    .replace(/\{dia\}/g, now.toLocaleDateString('es',{weekday:'long'}));
+}
+
+/* ---------- arranque ---------- */
+function boot(){
+  applyTheme(); paintLogos(); initSplash(); maybeLock();
+  render(); engineTick();
+  setInterval(engineTick, 5000);
+  setInterval(paintLogos, 1000);
+  iosSetup();
+}
+boot();
+
+/* ---------- iOS: app web a pantalla completa ---------- */
+function iosSetup(){
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const standalone = navigator.standalone===true ||
+    window.matchMedia('(display-mode: standalone)').matches;
+  if(isIOS && standalone) document.documentElement.classList.add('standalone');
+  if(isIOS && !standalone && !LS.get('iosHintDone', false)){
+    const el = document.createElement('div');
+    el.id = 'iosHint';
+    el.innerHTML = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>
+      </svg>
+      <span>Toca <b>Compartir</b> y «Añadir a pantalla de inicio» para abrir Sendly como app.</span>
+      <button onclick="dismissIosHint()" aria-label="Cerrar">✕</button>`;
+    document.body.appendChild(el);
+  }
+}
+function dismissIosHint(){
+  const el = document.getElementById('iosHint');
+  if(el) el.remove();
+  LS.set('iosHintDone', true);
+}
+</script>
+<script>
+/* ============================================================
+   CALENDARIO (CalendarScreen) — mes con puntos por día,
+   «Nada este día» / «No hay mensajes programados para esta fecha.»
+   ============================================================ */
+let calCursor = new Date(); calCursor.setDate(1);
+let calSelected = null;
+const CAL_HEAD = ['L','M','X','J','V','S','D'];
+function calMove(dir){ calCursor.setMonth(calCursor.getMonth()+dir); renderCalendar(); }
+function renderCalendar(){
+  $('#calHead').innerHTML = CAL_HEAD.map(d=>`<div class="cal-head">${d}</div>`).join('');
+  $('#calMonth').textContent = calCursor.toLocaleDateString('es',{month:'long',year:'numeric'});
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  const first = new Date(y,m,1);
+  const startDow = (first.getDay()+6)%7;          // lunes=0
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  const prevDays = new Date(y,m,0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  let cells = [];
+  for(let i=startDow-1;i>=0;i--) cells.push({d:prevDays-i, dim:true});
+  for(let d=1;d<=daysInMonth;d++) cells.push({d, dim:false});
+  while(cells.length%7) cells.push({d:cells.length-startDow-daysInMonth+1, dim:true});
+  const byDay = {};
+  state.schedules.forEach(s=>{
+    const dt = new Date(s.scheduledAt);
+    if(dt.getMonth()===m && dt.getFullYear()===y){
+      (byDay[dt.getDate()] = byDay[dt.getDate()]||[]).push(s);
+    }
+  });
+  const dotColor = {pending:'var(--warning)', sent:'var(--success)', failed:'var(--danger)', cancelled:'var(--muted)', retrying:'var(--warning)'};
+  $('#calGrid').innerHTML = cells.map(c=>{
+    if(c.dim) return `<div class="cal-day dim">${c.d}</div>`;
+    const isToday = today.getFullYear()===y && today.getMonth()===m && today.getDate()===c.d;
+    const isSel = calSelected && calSelected.getFullYear()===y && calSelected.getMonth()===m && calSelected.getDate()===c.d;
+    const dots = (byDay[c.d]||[]).slice(0,3).map(s=>`<span class="dot" style="background:${isSel?'var(--onBrand)':dotColor[statusOf(s)]||'var(--muted)'}"></span>`).join('');
+    return `<div class="cal-day ${isToday?'today':''} ${isSel?'selected':''}" onclick="calSelect(${c.d})">
+      ${c.d}<span class="dots">${dots}</span></div>`;
+  }).join('');
+  // día seleccionado
+  if(calSelected){
+    $('#calSelLabel').textContent = calSelected.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+    const list = (byDay[calSelected.getDate()]||[]);
+    $('#calList').innerHTML = list.length
+      ? list.map(s=>`<div class="card" style="margin-bottom:8px">
+          <div class="msg-top"><div class="msg-names">${esc(s.recipients.map(r=>r.name||r.phone).join(', '))}</div>
+          <span class="badge ${statusOf(s)}">${STATUS_LABEL[statusOf(s)]}</span></div>
+          <div class="msg-preview">${esc(s.message)}</div>
+          <div class="msg-meta"><span class="m-item">${new Date(s.scheduledAt).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}</span></div>
+        </div>`).join('')
+      : `<div class="empty" style="padding:24px 32px">
+          <div class="e-title">Nada este día</div>
+          <div class="e-sub">No hay mensajes programados para esta fecha.</div></div>`;
+  } else {
+    $('#calSelLabel').textContent = '';
+    $('#calList').innerHTML = `<div class="pill-hint">Todo el día · toca un día para ver sus mensajes</div>`;
+  }
+}
+function calSelect(d){
+  calSelected = new Date(calCursor.getFullYear(), calCursor.getMonth(), d);
+  renderCalendar();
+}
+
+/* ============================================================
+   AUTO-RESPUESTA (AutoReplyScreen + TimeWheelModal)
+   ============================================================ */
+const MATCH_LABEL = {contains:'Contiene', exact:'Exacto', starts:'Empieza por', regex:'Regex'};
+function renderRules(){
+  $('#autoReplyHint').textContent = 'Responde automáticamente según palabras clave, horario y frecuencia.';
+  if(!state.rules.length){
+    $('#ruleList').innerHTML = `<div class="empty">
+      <div class="e-title">Sin reglas</div>
+      <div class="e-sub">Crea una regla para responder automáticamente.</div></div>`;
+    return;
+  }
+  $('#ruleList').innerHTML = state.rules.map(r=>`
+    <div class="rule-card">
+      <div class="rule-top">
+        <div class="rule-name">${esc(r.keywords.join(', '))}</div>
+        <div class="switch ${r.enabled?'on':''}" onclick="toggleRule('${r.id}')"></div>
+      </div>
+      <div class="rule-pattern">${MATCH_LABEL[r.matchType]||'Contiene'}: ${esc(r.keywords.join(' · '))}</div>
+      <div class="rule-reply">${esc(r.reply)}</div>
+      <div class="msg-meta" style="margin-top:8px">
+        <span class="m-item">${r.allDay?'Todo el día':`${fmtHM(r.activeFrom)} – ${fmtHM(r.activeTo)}`}</span>
+        ${r.cooldownMinutes?`<span class="m-item">${r.cooldownMinutes>=60?(r.cooldownMinutes/60)+' h':r.cooldownMinutes+' min'}</span>`:'<span class="m-item">Sin cooldown</span>'}
+      </div>
+      <div class="tpl-actions">
+        <button class="use" onclick="openRuleEditor('${r.id}')">Editar</button>
+        <button onclick="confirmDeleteRule('${r.id}')">Eliminar</button>
+      </div>
+    </div>`).join('');
+}
+function fmtHM(min){ return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0'); }
+function toggleRule(id){ const r=state.rules.find(x=>x.id===id); r.enabled=!r.enabled; save(); renderRules(); }
+function confirmDeleteRule(id){
+  const r = state.rules.find(x=>x.id===id);
+  showAlert('Eliminar regla','¿Eliminar la regla «'+r.keywords.join(', ')+'»?',[
+    {label:'No', cls:'secondary', fn:hideAlert},
+    {label:'Sí', cls:'danger', fn:()=>{
+      state.rules = state.rules.filter(x=>x.id!==id); save(); hideAlert(); renderRules();
+    }}
+  ]);
+}
+function openRuleEditor(id){
+  const r = id ? state.rules.find(x=>x.id===id)
+    : {id:'', keywords:[], reply:'', enabled:true, matchType:'contains',
+       allDay:true, activeFrom:0, activeFromM:0, activeTo:1439, activeDays:[1,2,3,4,5,6,7],
+       cooldownMinutes:0, outOfHoursReply:''};
+  const days = ['L','M','X','J','V','S','D'];
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header">
+      <div class="s-title">${id?'Editar regla':'Nueva regla'}</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button>
+    </div>
+    <div class="field"><label>Palabras clave</label>
+      <input class="input" id="ruleKw" value="${esc(r.keywords.join(', '))}" placeholder="precio, tarifa, cuánto cuesta">
+      <div style="font-size:12px;color:var(--subtext);margin-top:6px">Sepáralas con comas. Ej: precio, tarifa, cuánto cuesta</div>
+    </div>
+    <div class="field"><label>Tipo de coincidencia</label>
+      <select class="input" id="ruleMatch">
+        ${Object.entries(MATCH_LABEL).map(([k,v])=>`<option value="${k}" ${r.matchType===k?'selected':''}>${v}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field"><label>Respuesta</label>
+      <textarea class="textarea" id="ruleReply" placeholder="Escribe la respuesta automática…">${esc(r.reply)}</textarea>
+      <div style="font-size:12px;color:var(--subtext);margin-top:6px">Puedes usar {nombre}, {primer_nombre}, {hora}, {fecha} y {dia}</div>
+    </div>
+    <div class="field"><label>Horario activo</label>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="switch ${r.allDay?'on':''}" onclick="this.classList.toggle('on');document.getElementById('ruleAllDay').value=this.classList.contains('on')?'1':'0'"></div>
+        <input type="hidden" id="ruleAllDay" value="${r.allDay?'1':'0'}">
+        <span style="font-size:14px">Usar todo el día</span>
+      </div>
+      <div class="row2" style="margin:0">
+        <div class="field"><label>Hora de inicio</label><input class="input" type="time" id="ruleFrom" value="${fmtHM(r.activeFrom||0)}"></div>
+        <div class="field"><label>Hora de fin</label><input class="input" type="time" id="ruleTo" value="${fmtHM(r.activeTo||1439)}"></div>
+      </div>
+    </div>
+    <div class="field"><label>Días activos</label>
+      <div style="display:flex;gap:6px" id="ruleDays">
+        ${days.map((d,i)=>`<button class="chip ${(r.activeDays||[]).includes(i+1)?'active':''}" data-day="${i+1}" onclick="this.classList.toggle('active')" style="flex:1;justify-content:center">${d}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label>Espera entre respuestas al mismo contacto</label>
+      <div style="display:flex;gap:6px" id="ruleCd">
+        ${[0,15,60,240].map(v=>`<button class="chip ${r.cooldownMinutes===v?'active':''}" data-cd="${v}" onclick="selectCooldown(this)" style="flex:1;justify-content:center">${v===0?'Sin cooldown':v===15?'15 min':v===60?'1 h':'4 h'}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label>Respuesta fuera de horario (opcional)</label>
+      <textarea class="textarea" id="ruleOoh" style="min-height:70px" placeholder="Ej: Gracias por escribir. Te atenderemos en horario de oficina.">${esc(r.outOfHoursReply||'')}</textarea>
+      <div style="font-size:12px;color:var(--subtext);margin-top:6px">Si está vacía, no se responde fuera del horario configurado.</div>
+    </div>
+    <div style="padding:4px 20px 8px">
+      <button class="btn primary" onclick="saveRule('${id||''}')">Guardar cambios</button>
+    </div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function selectCooldown(el){
+  el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function closeEditor(){ $('#editorOverlay').classList.remove('show'); }
+function saveRule(id){
+  const kw = $('#ruleKw').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const reply = $('#ruleReply').value.trim();
+  if(!kw.length || !reply){ toast('Faltan datos · Escribe al menos una palabra clave y la respuesta.'); return; }
+  const matchType = $('#ruleMatch').value;
+  if(matchType==='regex'){
+    try{ new RegExp(kw[0]); }
+    catch(e){ toast('Regex inválida · El patrón «'+kw[0]+'» no es válido.'); return; }
+  }
+  const [fh,fm] = $('#ruleFrom').value.split(':').map(Number);
+  const [th,tm] = $('#ruleTo').value.split(':').map(Number);
+  const days = [...document.querySelectorAll('#ruleDays .chip.active')].map(c=>+c.dataset.day);
+  const cdEl = document.querySelector('#ruleCd .chip.active');
+  const rule = {
+    id: id || uid(), keywords:kw, reply, enabled:true, createdAt: Date.now(),
+    matchType, allDay: $('#ruleAllDay').value==='1',
+    activeFrom: fh*60+fm, activeTo: th*60+tm, activeDays: days.length?days:[1,2,3,4,5,6,7],
+    cooldownMinutes: cdEl?+cdEl.dataset.cd:0,
+    outOfHoursReply: $('#ruleOoh').value.trim()
+  };
+  if(id){ const i=state.rules.findIndex(x=>x.id===id); state.rules[i]=rule; }
+  else state.rules.push(rule);
+  save(); closeEditor(); renderRules(); toast('Guardado');
+}
+
+/* ============================================================
+   PLANTILLAS (TemplatesScreen) — placeholders {{...}}
+   ============================================================ */
+function renderTemplates(){
+  if(!state.templates.length){
+    $('#templateList').innerHTML = `<div class="empty">
+      <div class="e-title">Sin plantillas</div>
+      <div class="e-sub">Crea una plantilla con datos como {{nombre}} o {{fecha}}.</div></div>`;
+    return;
+  }
+  $('#templateList').innerHTML = state.templates.map(t=>`
+    <div class="tpl-card">
+      <div class="tpl-name">${esc(t.name)}</div>
+      <div class="tpl-content">${esc(t.content)}</div>
+      <div class="tpl-actions">
+        <button class="use" onclick="useTemplate('${t.id}')">Usar</button>
+        <button onclick="openTemplateEditor('${t.id}')">Editar</button>
+        <button onclick="confirmDeleteTemplate('${t.id}')">Eliminar</button>
+      </div>
+    </div>`).join('');
+}
+function useTemplate(id){
+  const t = state.templates.find(x=>x.id===id);
+  closeEditor(); openComposer(null, t.content);
+}
+function confirmDeleteTemplate(id){
+  const t = state.templates.find(x=>x.id===id);
+  showAlert('Eliminar plantilla','¿Eliminar «'+t.name+'»?',[
+    {label:'No', cls:'secondary', fn:hideAlert},
+    {label:'Sí', cls:'danger', fn:()=>{
+      state.templates = state.templates.filter(x=>x.id!==id); save(); hideAlert(); renderTemplates();
+    }}
+  ]);
+}
+function openTemplateEditor(id){
+  const t = id ? state.templates.find(x=>x.id===id) : {name:'',content:''};
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header">
+      <div class="s-title">${id?'Editar plantilla':'Nueva plantilla'}</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button>
+    </div>
+    <div class="field"><label>Nombre</label>
+      <input class="input" id="tplName" value="${esc(t.name)}" placeholder="Ej: Recordatorio de cita"></div>
+    <div class="field"><label>Contenido</label>
+      <textarea class="textarea" id="tplContent" placeholder="Hola {{nombre}}, te recuerdo tu cita el {{fecha}} a las {{hora}}.">${esc(t.content)}</textarea></div>
+    <div class="field"><label>Insertar dato:</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${['{{nombre}}','{{fecha}}','{{hora}}','{{dia}}','{{numero}}'].map(p=>
+          `<button class="chip" onclick="insertTpl('${p}')">${p}</button>`).join('')}
+      </div></div>
+    <div style="padding:4px 20px 8px">
+      <button class="btn primary" onclick="saveTemplate('${id||''}')">Guardar</button>
+    </div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function insertTpl(p){
+  const ta = $('#tplContent');
+  const pos = ta.selectionStart||ta.value.length;
+  ta.value = ta.value.slice(0,pos)+p+ta.value.slice(pos);
+  ta.focus();
+}
+function saveTemplate(id){
+  const name = $('#tplName').value.trim(), content = $('#tplContent').value.trim();
+  if(!name || !content){ toast('Faltan datos · Ponle un nombre y escribe el contenido.'); return; }
+  const tpl = {id: id||uid(), name, content, createdAt: Date.now()};
+  if(id){ const i=state.templates.findIndex(x=>x.id===id); state.templates[i]=tpl; }
+  else state.templates.push(tpl);
+  save(); closeEditor(); renderTemplates(); toast('Guardado');
+}
+</script>
+<script>
+/* ============================================================
+   AJUSTES (SettingsScreen) — secciones en orden recuperado:
+   Ajustes del Sistema · Protección anti-bloqueo · Desbloqueo
+   automático · Humanización · Idioma · Datos y respaldo
+   ============================================================ */
+function permRow(label, hint, on, key){
+  return `<div class="settings-row">
+    <div class="s-label">${label}<div class="s-hint">${hint}</div></div>
+    <div class="switch ${on?'on':''}" onclick="togglePerm('${key}',this)"></div>
+  </div>`;
+}
+function togglePerm(key, el){
+  state.settings[key] = !state.settings[key];
+  el.classList.toggle('on', state.settings[key]);
+  save();
+  if(key==='biometricLock') toast(state.settings[key]?'Bloqueo activado':'Bloqueo desactivado');
+}
+function renderSettings(){
+  const s = state.settings;
+  const ab = s.antiBan;
+  const permRow = (icon, title, sub, key) => `
+    <div class="settings-row">
+      <div style="color:${s[key]?'var(--success)':'var(--muted)'};display:flex">${icon}</div>
+      <div class="s-label">${title}<div class="s-hint">${sub}</div></div>
+      <div class="switch ${s[key]?'on':''}" onclick="togglePerm('${key}',this)"></div>
+    </div>`;
+  const ic = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${p}</svg>`;
+
+  $('#settingsBody').innerHTML = `
+    <!-- 1) Logo card -->
+    <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px">
+      <div class="logo">
+        <svg class="mark" width="58" height="58" viewBox="0 0 128 128"></svg>
+        <div class="text-row"><span class="name" style="font-size:28px">Sendly</span><span class="brand-dot" style="width:7px;height:7px"></span></div>
+      </div>
+      <div style="font-size:12px;font-weight:500;color:var(--muted)">v1.13.1 · Automatización Segura para WhatsApp</div>
+    </div>
+
+    <!-- 2) Ajustes del Sistema -->
+    <div style="padding:4px 20px 10px">
+      <div style="font-size:24px;font-weight:800">Ajustes del Sistema</div>
+      <div style="font-size:14px;color:var(--subtext);margin-top:4px">Activa los permisos necesarios para que el envío funcione de forma fiable.</div>
+    </div>
+    <div class="settings-group">
+      ${permRow(ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'), 'Servicio de accesibilidad', 'Permite enviar los mensajes por ti', 'automationReady')}
+      ${permRow(ic('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'), 'Acceso a notificaciones', 'Necesario para la auto-respuesta', 'notifAccess')}
+      ${permRow(ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>'), 'Mostrar sobre otras apps', 'Permite abrir WhatsApp desde segundo plano', 'overlayPerm')}
+      ${permRow(ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), 'Alarmas exactas', 'Envío a la hora exacta programada', 'exactAlarms')}
+      ${permRow(ic('<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M10 3h4"/>'), 'Sin optimización de batería', 'Evita que el sistema detenga los envíos', 'noBattery')}
+      ${permRow(ic('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'), 'Notificaciones', 'Avisos cuando un mensaje se envía o falla', 'notifications')}
+      <div class="settings-row" style="justify-content:center">
+        <button class="chip" style="font-weight:700;color:var(--brand);background:var(--brandSoft);border-color:transparent" onclick="toast('Permisos comprobados')">Volver a comprobar</button>
+      </div>
+    </div>
+
+    <!-- 3) Protección anti-bloqueo -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Protección anti-bloqueo</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="s-label">Límite diario y pausas<div class="s-hint">Reduce el riesgo de bloqueo de WhatsApp.</div></div>
+        <div class="switch ${ab.enabled?'on':''}" onclick="toggleAntiBan(this)"></div>
+      </div>
+      ${ab.enabled?`
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div style="font-size:13px;font-weight:600">Máximo de envíos por día</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${[500,200,100,50].map(v=>`<button class="chip ${ab.dailyLimit===v?'active':''}" onclick="setAb('dailyLimit',${v});renderSettings()">${v}</button>`).join('')}
+          ${![500,200,100,50].includes(ab.dailyLimit)?`<button class="chip active">${ab.dailyLimit}</button>`:''}
+        </div>
+      </div>
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div style="font-size:13px;font-weight:600">Pausa entre destinatarios</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${[[1000,'1–3 s'],[2000,'2–5 s'],[5000,'5–10 s'],[10000,'10–20 s']].map(([v,l])=>
+            `<button class="chip ${ab.minGapMs===v?'active':''}" onclick="setAb('minGapMs',${v});setAb('maxGapMs',${v+3000});renderSettings()">${l}</button>`).join('')}
+        </div>
+      </div>
+      <div class="settings-row"><div class="s-hint">Se enviarán como máximo ${ab.dailyLimit} mensajes al día con pausas de ${Math.round(ab.minGapMs/1000)}–${Math.round(ab.maxGapMs/1000)} s entre destinatarios.</div></div>
+      <div class="settings-row"><div class="s-hint" style="color:var(--warning);font-weight:600">Esta protección reduce el riesgo, pero no lo elimina. Úsala bajo tu propio riesgo.</div></div>
+      <div class="settings-row" style="justify-content:center">
+        <button class="chip" style="color:var(--danger);font-weight:700" onclick="confirmDisableAntiBan()">Desactivar protección</button>
+      </div>`
+      :`<div class="settings-row"><div class="s-hint" style="color:var(--danger)">Protección desactivada. Sin límite diario ni pausas el riesgo de bloqueo es mayor. Bajo tu propio riesgo.</div></div>`}
+    </div>
+
+    <!-- 4) Desbloqueo automático -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Desbloqueo automático</div>
+    <div style="padding:0 20px 8px;font-size:13px;color:var(--subtext)">Guarda tu PIN o contraseña para que Sendly pueda desbloquear el teléfono automáticamente (incluso si tienes reconocimiento facial o huella activa) y enviar tus mensajes.</div>
+    <div class="settings-group">
+      <div class="settings-row"><div class="s-label">${s.pin?'Código configurado':'Sin código configurado'}</div></div>
+      <div class="settings-row" style="gap:6px">
+        <button class="chip ${(s.pinType||'pin')==='pin'?'active':''}" onclick="state.settings.pinType='pin';save();renderSettings()">PIN</button>
+        <button class="chip ${s.pinType==='password'?'active':''}" onclick="state.settings.pinType='password';save();renderSettings()">Contraseña</button>
+      </div>
+      <div class="settings-row">
+        <input class="input" id="pinInput" type="${s.pinType==='password'?'password':'password'}" inputmode="${s.pinType==='password'?'text':'numeric'}"
+          placeholder="${s.pinType==='password'?'Tu contraseña':'Tu PIN (solo números)'}" value="" style="flex:1">
+        <button class="chip" style="font-weight:700;color:var(--brand)" onclick="savePin()">Guardar código</button>
+      </div>
+    </div>
+
+    <!-- 5) Humanización -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Humanización</div>
+    <div class="settings-group">
+      <div class="settings-row"><div class="s-label">Pausa humana al escribir<div class="s-hint">Espera unos segundos según el largo del mensaje antes de pulsar Enviar.</div></div>
+        <div class="switch ${s.behavior.typingPause?'on':''}" onclick="toggleBehavior('typingPause',this)"></div></div>
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="s-label" style="width:100%">Ventana de envío aleatoria<div class="s-hint">El mensaje se envía en un momento aleatorio dentro de esta ventana, en vez de a la hora exacta.</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${[[0,'Exacta'],[5,'5 min'],[10,'10 min'],[30,'30 min'],[60,'1 h']].map(([v,l])=>
+            `<button class="chip ${s.behavior.randomWindowMinutes===v?'active':''}" onclick="setRandomWindow(${v})">${l}</button>`).join('')}
+        </div>
+        <div class="s-hint">Los reintentos mantienen su propia programación. No afecta a la auto-respuesta.</div>
+      </div>
+    </div>
+
+    <!-- 6) Comportamiento -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Comportamiento</div>
+    <div class="settings-group">
+      <div class="settings-row"><div class="s-label">Volver a la app anterior<div class="s-hint">Después de enviar, intenta regresar a la aplicación que estaba abierta.</div></div>
+        <div class="switch ${s.behavior.returnToPreviousApp?'on':''}" onclick="toggleBehavior('returnToPreviousApp',this)"></div></div>
+      <div class="settings-row"><div class="s-label">Bloqueo biométrico<div class="s-hint">Pide huella o rostro al abrir Sendly.${s.biometricLock?'':' Configura una huella o rostro en el sistema para usar el bloqueo.'}</div></div>
+        <div class="switch ${s.biometricLock?'on':''}" onclick="toggleBiometric(this)"></div></div>
+    </div>
+
+    <!-- 7) Idioma -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Idioma</div>
+    <div style="display:flex;gap:6px;padding:0 20px 8px">
+      ${[['auto','Automático'],['es','Español'],['en','English']].map(([k,l])=>
+        `<button class="chip ${s.language===k?'active':''}" onclick="setLang('${k}')">${l}</button>`).join('')}
+    </div>
+    <div class="pill-hint" style="text-align:left;padding-top:0">La app se reiniciará para aplicar el idioma.</div>
+
+    <!-- 8) Datos y respaldo -->
+    <div class="group-title" style="font-size:17px;font-weight:800;letter-spacing:0;color:var(--text);text-transform:none">Datos y respaldo</div>
+    <div style="padding:0 20px 8px;font-size:13px;color:var(--subtext)">Guarda envíos, reglas, plantillas y listas en un archivo JSON, o restáuralos desde uno.</div>
+    <div style="display:flex;gap:8px;padding:0 20px 6px">
+      <button class="btn secondary" onclick="exportBackup()">Exportar</button>
+      <button class="btn secondary" onclick="importBackup()">Importar</button>
+    </div>
+    <div class="pill-hint" style="text-align:left;font-size:11px">Importar en modo «Reemplazar» borra los datos actuales y deja solo los del respaldo.</div>
+
+    <!-- disclaimer -->
+    <div style="padding:12px 20px 28px;font-size:12px;line-height:18px;color:var(--muted);text-align:center">
+      Sendly automatiza WhatsApp en tu propio teléfono. Automatizar WhatsApp puede ir contra sus términos de servicio; úsalo de forma responsable y solo con tu cuenta.
+    </div>`;
+  paintLogos();
+}
+function confirmDisableAntiBan(){
+  showAlert('Desactivar protección','Sin límite diario ni pausas entre envíos aumenta el riesgo de que WhatsApp bloquee tu cuenta. Esta decisión es bajo tu propio riesgo.',[
+    {label:'Cancelar', cls:'secondary', fn:hideAlert},
+    {label:'Desactivar', cls:'danger', fn:()=>{
+      state.settings.antiBan.enabled=false; save(); hideAlert(); renderSettings();
+    }}
+  ]);
+}
+function toggleAntiBan(el){
+  state.settings.antiBan.enabled = !state.settings.antiBan.enabled;
+  el.classList.toggle('on', state.settings.antiBan.enabled); save(); renderSettings();
+}
+function setAb(k,v){ state.settings.antiBan[k]=v; save(); }
+function toggleBiometric(el){
+  state.settings.biometricLock = !state.settings.biometricLock;
+  el.classList.toggle('on', state.settings.biometricLock); save();
+  if(state.settings.biometricLock && !state.settings.pin)
+    toast('Configura una huella o rostro en el sistema para usar el bloqueo.');
+}
+function savePin(){
+  const v = $('#pinInput').value.trim();
+  if(!v){ toast('Código vacío · Escribe tu PIN o contraseña.'); return; }
+  state.settings.pin = v; save(); renderSettings(); toast('Guardado');
+}
+function toggleBehavior(k,el){
+  state.settings.behavior[k] = !state.settings.behavior[k];
+  el.classList.toggle('on', state.settings.behavior[k]); save();
+}
+function setRandomWindow(v){ state.settings.behavior.randomWindowMinutes=v; save(); renderSettings(); }
+function setLang(l){ state.settings.language=l; save(); renderSettings(); toast(l==='es'?'Idioma: Español':'Language: English'); }
+
+/* ---------- respaldo JSON (export/import de la app original) ---------- */
+function exportBackup(){
+  const data = {
+    version: '1.13.1', exportedAt: new Date().toISOString(),
+    schedules: state.schedules, rules: state.rules, templates: state.templates,
+    lists: LS.get('lists',[]), history: state.history, settings: state.settings
+  };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sendly-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  toast('Respaldo exportado · Guardado como '+a.download);
+}
+function importBackup(){
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange = ()=>{
+    const f = inp.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{
+        const d = JSON.parse(rd.result);
+        if(!d.schedules && !d.rules) throw 0;
+        state.schedules = d.schedules||[];
+        state.rules = d.rules||[];
+        state.templates = d.templates||[];
+        state.history = d.history||[];
+        if(d.lists) LS.set('lists', d.lists);
+        save(); render(); toast('Respaldo importado · '+(d.schedules||[]).length+' envíos, '+(d.rules||[]).length+' reglas, '+(d.templates||[]).length+' plantillas.');
+      }catch(e){ toast('Archivo inválido · No se pudo importar el respaldo'); }
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+}
+function clearAll(){
+  showAlert('Borrar todos datos','¿Seguro? Se eliminarán envíos, reglas, plantillas e historial.',[
+    {label:'Cancelar', cls:'secondary', fn:hideAlert},
+    {label:'Borrar', cls:'danger', fn:()=>{
+      state.schedules=[]; state.rules=[]; state.templates=[]; state.history=[];
+      save(); hideAlert(); render(); toast('Datos borrados');
+    }}
+  ]);
+}
+
+/* ============================================================
+   HISTORIAL (HistoryScreen)
+   ============================================================ */
+function renderHistory(){
+  const chips = [['all','Todos'],['sent','Enviados'],['failed','Fallidos'],['cancelled','Cancelados']];
+  $('#histChips').innerHTML = chips.map(([k,l])=>
+    `<button class="chip ${state.histFilter===k?'active':''}" onclick="state.histFilter='${k}';renderHistory()">${l}</button>`).join('');
+  const q = ($('#histSearch')?.value||'').toLowerCase();
+  let items = state.history.filter(h=> state.histFilter==='all' || h.status===state.histFilter);
+  if(q) items = items.filter(h=> (h.message||'').toLowerCase().includes(q) ||
+    (h.name||'').toLowerCase().includes(q) || (h.phone||'').toLowerCase().includes(q));
+
+  if(!items.length){
+    $('#histList').innerHTML = q
+      ? `<div class="empty"><div class="e-title">Sin resultados</div><div class="e-sub">Prueba con otro mensaje o destinatario.</div></div>`
+      : `<div class="empty"><div class="e-title">Sin historial</div>
+         <div class="e-sub">Aquí verás los envíos completados, fallidos o cancelados.</div></div>`;
+    return;
+  }
+  // agrupa por lote de envío (batch) — HistoryScreen lista por mensaje
+  const groups = [], byKey = {};
+  items.forEach(h=>{
+    const k = h.batch || h.id;
+    if(!byKey[k]){ byKey[k] = {key:k, entries:[], at:h.at, message:h.message, repeat:h.repeat||'none', repeatUntil:h.repeatUntil||0}; groups.push(byKey[k]); }
+    byKey[k].entries.push(h);
+  });
+  const statusLabel = STATUS_LABEL;
+  const badgeClass = st => st==='sent'?'sent':st==='failed'?'failed':st==='cancelled'?'cancelled':'pending';
+
+  $('#histList').innerHTML = groups.map(g=>{
+    const names = g.entries.map(e=>e.name).join(', ');
+    const st = g.entries.every(e=>e.status==='sent') ? 'sent'
+             : g.entries.every(e=>e.status==='cancelled') ? 'cancelled'
+             : g.entries.every(e=>e.status==='pending') ? 'pending' : 'failed';
+    const sentN = g.entries.filter(e=>e.status==='sent').length;
+    const failN = g.entries.filter(e=>e.status==='failed').length;
+    const repeatLbl = g.repeat && g.repeat!=='none'
+      ? ` · ${REPEAT_LABEL[g.repeat]||g.repeat}${g.repeatUntil?' · hasta '+fmtDateShort(g.repeatUntil):''}` : '';
+    return `
+    <div class="card" style="margin:0 16px 10px;padding:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div style="font-size:16px;font-weight:700;flex:1;min-width:0">${esc(names)}</div>
+        <span class="badge ${badgeClass(st)}">${statusLabel[st]}</span>
+      </div>
+      <div style="font-size:14px;color:var(--subtext);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(g.message||'')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)">
+        <span>${fmtDateTime(g.at)}</span>${repeatLbl?`<span style="color:var(--brand)">${repeatLbl}</span>`:''}
+        <span>· ${sentN} enviado${sentN===1?'':'s'}${failN?` · ${failN} fallido${failN===1?'':'s'}`:''}</span>
+      </div>
+      <div style="border-top:var(--hairline) solid var(--border);margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:6px">
+        ${g.entries.map(e=>resultRow(e)).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+/* ResultRow (compartido del bundle, 509772) */
+function resultRow(e){
+  const icon = e.status==='sent'
+    ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>`
+    : e.status==='failed'
+    ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>`
+    : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+  const lbl = e.status==='sent'?'Enviado':e.status==='failed'?'Falló':e.status==='cancelled'?'Cancelado':'Pendiente';
+  const lblColor = e.status==='sent'?'var(--success)':e.status==='failed'?'var(--danger)':'var(--muted)';
+  return `<div style="display:flex;align-items:center;gap:8px">
+    ${icon}
+    <div style="flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.name||e.phone)}</div>
+    <div style="font-size:12px;font-weight:700;color:${lblColor}">${lbl}</div>
+  </div>${e.status==='failed'&&e.reason?`<div style="font-size:12px;color:var(--danger);margin-left:24px">${esc(e.reason)}</div>`:''}`;
+}
+function clearHistory(){
+  showAlert('Vaciar historial','Se eliminarán los envíos enviados, fallidos y cancelados. Los pendientes se conservan.',[
+    {label:'Cancelar', cls:'secondary', fn:hideAlert},
+    {label:'Vaciar', cls:'danger', fn:()=>{
+      state.history=[]; save(); hideAlert(); renderHistory(); toast('Historial vacío');
+    }}
+  ]);
+}
+
+/* ============================================================
+   ESTADÍSTICAS (StatsScreen 511305) — rangos 7/30/Todo,
+   StatCards, barras apiladas, mejores horas, respuestas
+   ============================================================ */
+let statsRange = 7;
+function renderStats(){
+  const now = Date.now();
+  const days = statsRange==='all' ? 365 : statsRange;
+  const from = now - days*86400000;
+  const items = state.history.filter(h=>h.at>=from);
+  const sent = items.filter(h=>h.status==='sent').length;
+  const failed = items.filter(h=>h.status==='failed').length;
+  const cancelled = items.filter(h=>h.status==='cancelled').length;
+  const total = sent+failed+cancelled;
+  const pctEnvio = total? Math.round(sent/total*100):0;
+  const msgCount = new Set(items.map(h=>h.message).filter(Boolean)).size;
+  const pctMsg = msgCount? Math.round(Math.min(100, sent/Math.max(1,msgCount)*100)):0;
+
+  // barras apiladas (fallidos arriba, enviados abajo)
+  const nDays = statsRange==='all' ? Math.max(7, Math.min(30, Math.ceil((now-Math.min(...items.map(i=>i.at),now))/86400000)||7)) : statsRange;
+  const buckets = Array.from({length:nDays},(_,i)=>{
+    const start = now - (nDays-i)*86400000;
+    const inDay = items.filter(h=>h.at>=start && h.at<start+86400000);
+    return {sent:inDay.filter(h=>h.status==='sent').length, failed:inDay.filter(h=>h.status==='failed').length};
+  });
+  const maxB = Math.max(1, ...buckets.map(b=>b.sent+b.failed));
+
+  // mejores horas (horizontal, fill brand)
+  const hours = Array(24).fill(0);
+  items.forEach(h=>{ if(h.status==='sent') hours[new Date(h.at).getHours()]++; });
+  const maxH = Math.max(1, ...hours);
+  const topHours = hours.map((v,h)=>({h,v})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
+
+  // respuestas
+  const replies = state.history.filter(h=>h.replyAt && h.at>=from);
+  const avgMs = replies.length? replies.reduce((a,h)=>a+(h.replyAt-h.at),0)/replies.length : 0;
+  const avgLbl = !replies.length ? '—' : avgMs<60000 ? '<1 min'
+    : avgMs<3600000 ? Math.round(avgMs/60000)+' min'
+    : Math.floor(avgMs/3600000)+' h'+(Math.round((avgMs%3600000)/60000)?' '+Math.round((avgMs%3600000)/60000)+' min':'');
+  const byContact = {};
+  replies.forEach(h=>{ const k=h.name||h.phone||'?'; byContact[k]=(byContact[k]||0)+1; });
+  const topContacts = Object.entries(byContact).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const replyHours = Array(24).fill(0);
+  replies.forEach(h=>{ replyHours[new Date(h.replyAt).getHours()]++; });
+  const maxRH = Math.max(1, ...replyHours);
+  const topReplyHours = replyHours.map((v,h)=>({h,v})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
+
+  const emptyAll = total===0 && replies.length===0;
+  const rangeChips = [[7,'7 días'],[30,'30 días'],['all','Todo']];
+
+  const statCard = (num, label, color, hint) => `
+    <div class="stat-card" style="text-align:left">
+      <div class="st-num" style="color:${color};font-size:26px">${num}</div>
+      <div class="st-label" style="font-weight:700;color:var(--text)">${label}</div>
+      ${hint?`<div style="font-size:11px;color:var(--muted);margin-top:2px">${hint}</div>`:''}
+    </div>`;
+  const hBar = (label, value, max, fill, suffix) => `
+    <div style="padding:6px 0">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px">
+        <span>${label}</span><span style="color:var(--muted);font-weight:600">${value} ${suffix}</span></div>
+      <div style="height:7px;background:var(--cardAlt);border-radius:4px;overflow:hidden">
+        <div style="height:100%;width:${Math.max(6, Math.round(value/max*100))}%;background:${fill};border-radius:4px"></div>
+      </div>
+    </div>`;
+
+  $('#statsBody').innerHTML = `
+    <div style="padding:0 20px 12px;display:flex;gap:6px">
+      ${rangeChips.map(([v,l])=>`<button class="chip ${statsRange===v?'active':''}" onclick="statsRange=${typeof v==='string'?"'"+v+"'":v};renderStats()">${l}</button>`).join('')}
+    </div>
+    ${emptyAll?`<div class="empty"><div class="e-title">Sin estadísticas todavía</div>
+      <div class="e-sub">Cuando completes envíos, aquí verás tu rendimiento.</div></div>`:`
+    <div style="padding:0 16px 4px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${statCard(sent,'Enviados','var(--success)','envíos')}
+      ${statCard(failed,'Fallidos','var(--danger)','envíos')}
+      ${statCard(pctEnvio+'%','Éxito por envío','var(--brand)','de '+total)}
+      ${statCard(pctMsg+'%','Éxito por mensaje','var(--success)','de '+msgCount)}
+    </div>
+
+    <div class="card" style="margin:12px 16px 0;padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--subtext)">Últimos ${nDays} días</div>
+        <div style="display:flex;gap:10px;font-size:11px;color:var(--muted)">
+          <span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:4px"></i>Enviados</span>
+          <span><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--danger);margin-right:4px"></i>Fallidos</span>
+        </div>
+      </div>
+      ${total? `
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;height:120px;margin-top:12px;gap:2px">
+        ${buckets.map((b,i)=>{
+          const sH = Math.round(b.sent/maxB*90), fH = Math.round(b.failed/maxB*90);
+          const d = new Date(now-(nDays-i)*86400000);
+          return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100px;width:100%;align-items:center">
+              ${fH?`<div style="width:18px;height:${fH}px;background:var(--danger);border-radius:4px 4px 0 0"></div>`:''}
+              ${sH?`<div style="width:18px;height:${sH}px;background:var(--success);border-radius:${fH?0:'4px 4px 0 0'} 4px 4px ${fH?0:'0'};border-radius:${fH?'0':'4px 4px 0 0'}"></div>`:''}
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">${nDays<=7?['D','L','M','X','J','V','S'][d.getDay()]:d.getDate()}</div>
+            <div style="font-size:10px;color:var(--muted)">${b.sent+b.failed||''}</div>
+          </div>`;
+        }).join('')}
+      </div>` : `<div style="font-size:13px;color:var(--muted);padding:16px 0;text-align:center">Aún no hay envíos registrados.</div>`}
+    </div>
+
+    <div class="card" style="margin:12px 16px 0;padding:14px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--subtext);margin-bottom:6px">Mejores horas</div>
+      ${topHours.length? topHours.map(o=>hBar(String(o.h).padStart(2,'0')+':00', o.v, maxH, 'var(--brand)', o.v===1?'envío':'envíos')).join('')
+        : `<div style="font-size:13px;color:var(--muted);padding:8px 0">Aún no hay envíos registrados.</div>`}
+    </div>
+
+    <div class="card" style="margin:12px 16px 0;padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--subtext)">Respuestas</div>
+        <button style="background:none;border:none;color:var(--danger);font-size:13px;font-weight:700;cursor:pointer" onclick="confirmClearReplies()">Borrar</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${statCard((replies.length&&total?Math.round(replies.length/total*100):0)+'%','Tasa de respuesta','var(--brand)',replies.length+' respuesta'+(replies.length===1?'':'s'))}
+        ${statCard(avgLbl,'Tiempo medio','var(--success)','en responder')}
+      </div>
+      <div style="margin-top:10px">${statCard(replies.length,'Mensajes recibidos','var(--brand)','')}</div>
+      ${topContacts.length?`
+      <div style="font-size:12px;font-weight:600;color:var(--subtext);margin-top:12px">Contactos que más escriben</div>
+      ${topContacts.map(([n,c])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0">
+        <span>${esc(n)}</span><span style="color:var(--brand);font-weight:700">${c} mensaje${c===1?'':'s'}</span></div>`).join('')}`
+      : `<div style="font-size:13px;color:var(--muted);margin-top:8px">Aún no hay respuestas registradas. Activa el acceso a notificaciones para medirlas.</div>`}
+    </div>
+
+    ${replies.length?`
+    <div class="card" style="margin:12px 16px 0;padding:14px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--subtext);margin-bottom:6px">Cuándo te responden</div>
+      ${topReplyHours.map(o=>hBar(String(o.h).padStart(2,'0')+':00', o.v, maxRH, 'var(--success)', o.v===1?'respuesta':'respuestas')).join('')}
+    </div>`:''}
+
+    <div class="card" style="margin:12px 16px 24px;padding:14px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--subtext);margin-bottom:6px">Resumen</div>
+      ${[['Envíos cancelados',cancelled,'var(--muted)'],['Mensajes enviados',sent,'var(--success)'],['Mensajes fallidos',failed,'var(--danger)']]
+        .map(([l,v,c])=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:var(--hairline) solid var(--border)">
+          <span style="color:var(--subtext)">${l}</span><span style="font-weight:700;color:${c}">${v}</span></div>`).join('')}
+    </div>`}
+  `;
+}
+function confirmClearReplies(){
+  showAlert('Borrar respuestas','Se eliminarán las respuestas registradas y sus estadísticas. Los envíos no se modifican.',[
+    {label:'Cancelar', cls:'secondary', fn:hideAlert},
+    {label:'Borrar', cls:'danger', fn:()=>{
+      state.history.forEach(h=>{ delete h.replyAt; });
+      save(); hideAlert(); renderStats(); toast('Respuestas borradas');
+    }}
+  ]);
+}
+function clearReplies(){ confirmClearReplies(); }
+
+/* ============================================================
+   CAMPAÑA (CampaignScreen)
+   ============================================================ */
+function renderCampaign(){
+  const c = state.campaign;
+  const pending = state.schedules.filter(s=>s.status==='pending').length;
+  $('#campaignBody').innerHTML = `
+    <div class="card banner" style="border-color:${c.paused?'var(--warning)':'var(--border)'}">
+      <span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c.paused?'var(--warning)':'var(--brand)'}" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+      <div>
+        <div class="b-title">${c.paused?'Campaña pausada':'Campaña activa'}</div>
+        <div class="b-sub">${pending} envío${pending===1?'':'s'} pendiente${pending===1?'':'s'}${c.paused?' · Los envíos que lleguen se aplazarán.':''}</div>
+      </div>
+    </div>
+    <div style="padding:0 20px 12px">
+      <button class="btn ${c.paused?'primary':'secondary'}" onclick="toggleCampaign()">
+        ${c.paused?'Reanudar cola':'Pausar cola'}</button>
+      <div class="pill-hint">La pausa se aplica al siguiente envío; un lote que ya esté en curso puede terminar.</div>
+    </div>
+    <div class="group-title">REANUDACIÓN ESCALONADA</div>
+    <div class="settings-group">
+      <div class="settings-row"><div class="s-label">Intervalo al reanudar<div class="s-hint">Los envíos aplazados se reprograman uno detrás de otro con esta separación para evitar ráfagas al reanudar.</div></div>
+        <select class="input" style="width:110px" onchange="setCamp('resumeGapSeconds',+this.value)">
+          ${[[0,'Sin límite'],[60,'1 min'],[300,'5 min'],[600,'10 min'],[1800,'30 min']].map(([v,l])=>
+            `<option value="${v}" ${c.resumeGapSeconds===v?'selected':''}>${l}</option>`).join('')}
+        </select></div>
+      <div class="settings-row"><div class="s-label">Tamaño de lote</div>
+        <input class="input" style="width:80px;text-align:center" type="number" min="1" value="${c.batchSize||10}" onchange="setCamp('batchSize',+this.value)"></div>
+      <div class="settings-row"><div class="s-label">Pausa entre lotes</div>
+        <select class="input" style="width:110px" onchange="setCamp('batchPauseMinutes',+this.value)">
+          ${[[0,'Sin pausa'],[1,'1 min'],[5,'5 min'],[10,'10 min'],[30,'30 min']].map(([v,l])=>
+            `<option value="${v}" ${c.batchPauseMinutes===v?'selected':''}>${l}</option>`).join('')}
+        </select></div>
+    </div>
+    <div class="group-title">COLA DE ENVÍOS</div>
+    ${pending? state.schedules.filter(s=>s.status==='pending').slice(0,20).map(s=>`
+      <div class="card" style="margin-bottom:8px">
+        <div class="msg-top"><div class="msg-names">${esc(s.recipients.map(r=>r.name||r.phone).join(', '))}</div>
+        <span class="badge pending">Programado</span></div>
+        <div class="msg-preview">${esc(s.message)}</div>
+        <div class="msg-meta"><span class="m-item">${fmtDateTime(s.scheduledAt)}</span></div>
+      </div>`).join('') + (pending>20?`<div class="pill-hint">y ${pending-20} más…</div>`:'')
+    :`<div class="empty" style="padding:32px"><div class="e-title">Cola vacía</div>
+       <div class="e-sub">No hay envíos pendientes ahora mismo.</div></div>`}`;
+}
+function toggleCampaign(){
+  state.campaign.paused = !state.campaign.paused;
+  save(); renderCampaign(); toast(state.campaign.paused?'Campaña pausada':'Cola reanudada');
+}
+function setCamp(k,v){ state.campaign[k]=v; save(); }
+</script>
+<script>
+/* ============================================================
+   COMPOSITOR (ComposerScreen, bundle 442748–450905)
+   Orden exacto: header(26/800) · DESTINATARIOS · chips +
+   "Añadir destinatario" · Mensaje+Plantillas · textarea ·
+   Adjuntar archivo · CUÁNDO ENVIAR (chips + fila Fecha y hora)
+   · REPETICIÓN (+fila Repetir hasta) · SI FALLA EL ENVÍO ·
+   SI NO RESPONDE (switch) · Prioridad · botón primario
+   ============================================================ */
+let composer = null;
+
+function openComposer(id, presetMsg, mode){
+  if(id){
+    const s = state.schedules.find(x=>x.id===id);
+    composer = JSON.parse(JSON.stringify(s));
+    composer._mode = mode || 'edit';
+  } else {
+    const t = new Date(Date.now()+5*60000); t.setSeconds(0,0);
+    composer = {
+      id:null, recipients:[], message: presetMsg||'', scheduledAt:t.getTime(),
+      status:'pending', createdAt:Date.now(), attachments:[],
+      repeatType:'none', repeatDay:0, repeatUntil:0,
+      maxRetries:0, retryCount:0, retryAt:0, results:[],
+      followUpMinutes:0, followUpMessage:'', followUpOn:false, priority:'normal',
+      _mode:'new'
+    };
+  }
+  renderComposer();
+  $('#composerOverlay').classList.add('show');
+}
+function closeComposer(){ $('#composerOverlay').classList.remove('show'); composer=null; }
+
+function composerTitle(){
+  const c = composer;
+  if(c._mode==='reschedule') return 'Reprogramar mensaje';
+  return c.id ? 'Editar mensaje' : 'Nuevo mensaje';
+}
+
+function renderComposer(){
+  const c = composer;
+  const when = new Date(c.scheduledAt);
+  const pad = n=>String(n).padStart(2,'0');
+  const whenLabel = when.toLocaleDateString('es',{day:'2-digit',month:'short'})+' · '+
+                    when.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  const reps = [['none','No se repite'],['daily','Diario'],['weekdays','Días laborables'],['weekly','Semanal'],['monthly','Mensual']];
+  const fuWaits = [[60,'1 hora'],[360,'6 horas'],[1440,'24 horas'],[2880,'2 días'],[4320,'3 días'],[10080,'7 días']];
+  const prios = [['high','Alta'],['normal','Normal'],['low','Baja']];
+  const typeLabel = {contact:'Contacto', grupo:'Grupo', group:'Grupo', numero:'Número', phone:'Número'};
+
+  $('#composerSheet').innerHTML = `
+    <div class="sheet-header" style="padding-bottom:12px">
+      <button class="icon-btn" onclick="closeComposer()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div style="flex:1;font-size:22px;font-weight:800;letter-spacing:-.4px;margin-left:10px">${composerTitle()}</div>
+      <button class="icon-btn" onclick="closeComposer()">✕</button>
+    </div>
+
+    <!-- [1] DESTINATARIOS -->
+    <div class="field"><label>DESTINATARIOS</label>
+      <div id="recipList">
+        ${c.recipients.length? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+          ${c.recipients.map((r,i)=>`
+            <span class="chip" style="padding:6px 10px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px">
+                ${r.type==='grupo'||r.type==='group'?'<circle cx="9" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><path d="M16 3.5a3 3 0 0 1 0 7"/><path d="M22 21v-2a5 5 0 0 0-3-4.6"/>'
+                  : r.type==='numero'||r.type==='phone'?'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
+                  : '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'}
+              </svg>
+              <span style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name||r.value)}</span>
+              <span style="margin-left:6px;opacity:.6" onclick="event.stopPropagation();composer.recipients.splice(${i},1);renderComposer()">✕</span>
+            </span>`).join('')}
+        </div>`
+        : `<div style="font-size:13px;color:var(--muted);margin-bottom:10px">Aún no has añadido destinatarios.</div>`}
+      </div>
+      <button class="btn secondary" onclick="openRecipientSheet()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <b>Añadir destinatario</b></button>
+    </div>
+
+    <!-- [4] Mensaje + Plantillas -->
+    <div class="field" style="display:flex;align-items:center;gap:10px">
+      <div style="flex:1;font-size:14px;font-weight:700">Mensaje</div>
+      <button class="chip" onclick="openTemplatesSheet()" style="font-weight:600">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Plantillas</button>
+    </div>
+    <div class="field" style="margin-top:-8px">
+      <textarea class="textarea" id="cMsg" placeholder="Escribe el mensaje…  Puedes usar {{nombre}}, {{fecha}}, {{hora}}" oninput="composer.message=this.value">${esc(c.message)}</textarea>
+      <button class="btn secondary" style="margin-top:8px" onclick="toast('Adjuntar archivo: solo en la app Android')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.4 11.05 12.25 20.2a5.5 5.5 0 0 1-7.78-7.78l9.19-9.19a3.67 3.67 0 1 1 5.18 5.18l-9.2 9.19a1.83 1.83 0 0 1-2.59-2.59l8.49-8.48"/></svg>
+        Adjuntar archivo</button>
+      ${(c.attachments||[]).length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        ${c.attachments.map((a,i)=>`<span class="chip">📎 ${esc(a)} <span onclick="composer.attachments.splice(${i},1);renderComposer()">✕</span></span>`).join('')}</div>`:''}
+    </div>
+
+    <!-- [8] CUÁNDO ENVIAR -->
+    <div class="field"><label>CUÁNDO ENVIAR</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        ${quickChips().map(q=>`<button class="chip" onclick="setWhen(${q.ts})">${q.label}</button>`).join('')}
+      </div>
+      <div class="settings-row" style="border:var(--hairline) solid var(--border);border-radius:var(--r-sm);background:var(--card);padding:12px" onclick="document.getElementById('cWhen').showPicker?document.getElementById('cWhen').showPicker():document.getElementById('cWhen').focus()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        <div class="s-label">Fecha y hora<div class="s-hint">${whenLabel}</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        <input class="hidden" type="datetime-local" id="cWhen" value="${when.getFullYear()}-${pad(when.getMonth()+1)}-${pad(when.getDate())}T${pad(when.getHours())}:${pad(when.getMinutes())}" onchange="composer.scheduledAt=new Date(this.value).getTime();renderComposer()">
+      </div>
+    </div>
+
+    <!-- [11] REPETICIÓN -->
+    <div class="field"><label>REPETICIÓN</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:${c.repeatType!=='none'?'10px':'0'}">
+        ${reps.map(([k,l])=>`<button class="chip ${c.repeatType===k?'active':''}" onclick="setRepeat('${k}')">${l}</button>`).join('')}
+      </div>
+      ${c.repeatType!=='none'?`
+      <div class="settings-row" style="border:var(--hairline) solid var(--border);border-radius:var(--r-sm);background:var(--card);padding:12px">
+        <div class="s-label">Repetir hasta<div class="s-hint">${c.repeatUntil?fmtDateShort(c.repeatUntil):'Sin fin'}</div></div>
+        ${c.repeatUntil?`<button class="icon-btn" onclick="composer.repeatUntil=0;renderComposer()">✕</button>`:''}
+        <input class="hidden" type="date" id="cUntil" value="${c.repeatUntil?new Date(c.repeatUntil).toISOString().slice(0,10):''}" onchange="composer.repeatUntil=new Date(this.value).getTime();renderComposer()">
+        <button class="chip" onclick="document.getElementById('cUntil').showPicker?document.getElementById('cUntil').showPicker():document.getElementById('cUntil').click()">Elegir</button>
+      </div>`:''}
+    </div>
+
+    <!-- [12] SI FALLA EL ENVÍO -->
+    <div class="field"><label>SI FALLA EL ENVÍO</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip ${c.maxRetries===0?'active':''}" onclick="setRetries(0)">Sin reintentos</button>
+        <button class="chip ${c.maxRetries===2?'active':''}" onclick="setRetries(2)">Reintentar 2 veces</button>
+      </div>
+    </div>
+
+    <!-- [14] SI NO RESPONDE -->
+    <div class="field"><label>SI NO RESPONDE</label>
+      <div class="settings-row" style="border:var(--hairline) solid var(--border);border-radius:var(--r-sm);background:var(--card);padding:12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="s-label">Seguimiento si no responde<div class="s-hint">Envía un segundo mensaje si el contacto no contesta.</div></div>
+        <div class="switch ${c.followUpOn?'on':''}" onclick="composer.followUpOn=!composer.followUpOn;renderComposer()"></div>
+      </div>
+      ${c.followUpOn?`
+      <div style="margin-top:10px">
+        <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--subtext);margin-bottom:6px">Esperar antes de enviarlo</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${fuWaits.map(([v,l])=>`<button class="chip ${c.followUpMinutes===v?'active':''}" onclick="setFollowUp(${v})">${l}</button>`).join('')}
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label style="display:block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--subtext);margin-bottom:6px">Mensaje de seguimiento</label>
+        <textarea class="textarea" style="min-height:70px" placeholder="Ej: Hola {{nombre}}, ¿pudiste ver mi mensaje anterior?" oninput="composer.followUpMessage=this.value">${esc(c.followUpMessage||'')}</textarea>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Este mensaje es un seguimiento automático. Se cancelará si el contacto responde antes.</div>
+      </div>`:''}
+    </div>
+
+    <!-- [16] Prioridad -->
+    <div class="field">
+      <div style="font-size:14px;font-weight:700;margin-bottom:2px">Prioridad</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Solo afecta el orden al reanudar una campaña.</div>
+      <div style="display:flex;gap:6px">
+        ${prios.map(([k,l])=>`<button class="chip ${c.priority===k?'active':''}" onclick="setPriority('${k}')">${l}</button>`).join('')}
+      </div>
+    </div>
+
+    <!-- [19] botón primario (page-flow, último hijo) -->
+    <div style="padding:4px 20px 16px">
+      <button class="btn primary" onclick="submitComposer()">${c.id?'Guardar cambios':'Programar envío'}</button>
+    </div>`;
+}
+function quickChips(){
+  const now = new Date();
+  const t = ms=>{ const d=new Date(Date.now()+ms); d.setSeconds(0,0); return d.getTime(); };
+  const today20 = new Date(); today20.setHours(20,0,0,0); if(today20<=now) today20.setDate(today20.getDate()+1);
+  const tom9 = new Date(); tom9.setDate(tom9.getDate()+1); tom9.setHours(9,0,0,0);
+  if(tom9<=now) tom9.setDate(tom9.getDate()+1);
+  return [
+    {label:'En 5 min', ts:t(5*60000)},
+    {label:'En 1 hora', ts:t(3600000)},
+    {label:'Hoy 20:00', ts:today20.getTime()},
+    {label:'Mañana 09:00', ts:tom9.getTime()}
+  ];
+}
+function setWhen(ts){ composer.scheduledAt = ts; renderComposer(); }
+function setRepeat(k){ composer.repeatType = k; if(k==='none') composer.repeatUntil=0; renderComposer(); }
+function setRetries(k){ composer.maxRetries = k; renderComposer(); }
+function setFollowUp(v){ composer.followUpMinutes = v; renderComposer(); }
+function setPriority(k){ composer.priority = k; renderComposer(); }
+
+/* ---------- hoja de plantillas dentro del compositor ---------- */
+function openTemplatesSheet(){
+  if(!state.templates.length){
+    $('#editorSheet').innerHTML = `
+      <div class="sheet-header"><div class="s-title">Plantillas</div>
+        <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+      <div class="pill-hint">No tienes plantillas. Créalas en la pestaña «Plantillas» y podrás insertarlas aquí.</div>`;
+    $('#editorOverlay').classList.add('show');
+    return;
+  }
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title">Plantillas</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    ${state.templates.map(t=>`
+      <div class="settings-row" style="border-bottom:var(--hairline) solid var(--border);margin:0 20px" onclick="insertComposerMsg(${JSON.stringify(t.content).replace(/"/g,'&quot;')});closeEditor()">
+        <div class="s-label">${esc(t.name)}<div class="s-hint">${esc(t.content.slice(0,60))}${t.content.length>60?'…':''}</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </div>`).join('')}
+    <div style="height:16px"></div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function insertComposerMsg(txt){
+  composer.message = (composer.message?composer.message+'\n':'')+txt;
+  renderComposer();
+}
+
+/* ---------- hoja de destinatarios (RecipientPickerSheet 448984) ---------- */
+function openRecipientSheet(){
+  const lists = LS.get('lists', []);
+  const rows = [
+    ['contacts','Contactos del teléfono','Elige uno o varios de tu agenda'],
+    ['wacontact','Contacto de WhatsApp','Toca el chat dentro de WhatsApp'],
+    ['group','Grupo de WhatsApp','Toca el grupo dentro de WhatsApp'],
+    ['number','Escribir un número','Introduce el teléfono manualmente'],
+    ['lists','Listas guardadas','Añade varios destinatarios de una vez']
+  ];
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Añadir destinatario</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    <div style="margin:0 20px">
+      ${rows.map(([k,t,s])=>`
+        <div class="settings-row" style="border-bottom:var(--hairline) solid var(--border);padding-left:0;padding-right:0" onclick="pickRecipientType('${k}')">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--brandSoft);color:var(--brand);display:flex;align-items:center;justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              ${k==='contacts'?'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'
+                :k==='number'?'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
+                :k==='lists'?'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+                :'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'}
+            </svg></div>
+          <div class="s-label">${t}<div class="s-hint">${s}</div></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </div>`).join('')}
+      ${composer.recipients.length?`
+        <div class="settings-row" style="border-bottom:none;padding-left:0;padding-right:0" onclick="saveSelectionAsList()">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--successSoft);color:var(--success);display:flex;align-items:center;justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          </div>
+          <div class="s-label">Guardar selección como lista<div class="s-hint">${composer.recipients.length} destinatario(s)</div></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </div>`:''}
+    </div>
+    ${lists.length && false ? '' : ''}
+    <div style="height:16px"></div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function pickRecipientType(type){
+  if(type==='number'){
+    $('#editorSheet').innerHTML = `
+      <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Escribir un número</div>
+        <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+      <div class="field"><input class="input" id="numInput" type="tel" autofocus placeholder="+34 600 000 000"></div>
+      <div style="padding:4px 20px 16px">
+        <button class="btn primary" onclick="confirmNumber()">Añadir</button></div>`;
+    setTimeout(()=>{ const el=$('#numInput'); el&&el.focus(); },50);
+    return;
+  }
+  if(type==='wacontact' || type==='group'){
+    // en la app original abre WhatsApp vía servicio de accesibilidad; en web se simula
+    $('#editorSheet').innerHTML = `
+      <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">${type==='group'?'Grupo de WhatsApp':'Contacto de WhatsApp'}</div>
+        <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+      <div class="pill-hint" style="text-align:left">En la app original tocas el chat o grupo dentro de WhatsApp (servicio de accesibilidad). En la web, añade el número manualmente.</div>
+      <div class="field"><input class="input" id="waInput" type="tel" placeholder="${type==='group'?'Enlace del grupo o nombre':'+34 600 000 000'}"></div>
+      <div class="field"><input class="input" id="waName" placeholder="Nombre (opcional)"></div>
+      <div style="padding:4px 20px 16px">
+        <button class="btn primary" onclick="confirmWa('${type}')">Añadir</button></div>`;
+    return;
+  }
+  if(type==='lists'){ openListsSheet(); return; }
+  // Contactos del teléfono → modal con búsqueda + chips
+  const contacts = [
+    ['Ana Torres','+34 611 222 333'],['Luis Mendoza','+34 622 333 444'],['Carla Ruiz','+34 633 444 555'],
+    ['Diego Herrera','+34 644 555 666'],['Sofía Navarro','+34 655 666 777'],['Jorge Peña','+34 666 777 888'],
+    ['Marta Gil','+34 677 888 999'],['Equipo ventas','+34 600 000 000']
+  ];
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Contactos (<span id="cCount">${composer.recipients.length}</span> elegidos)</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    <div class="field" style="position:relative">
+      <input class="input" id="cSearch" placeholder="Buscar…" oninput="filterContacts()" style="padding-left:36px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:32px;top:14px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <div style="display:flex;gap:6px;padding:0 20px 8px">
+      <button class="chip active" data-f="contacto" onclick="filterChip(this)">contacto</button>
+      <button class="chip" data-f="grupo" onclick="filterChip(this)">grupo</button>
+    </div>
+    <div id="cList">
+      ${contacts.map(([n,p],i)=>contactRow(n,p,i)).join('')}
+    </div>
+    <div style="padding:12px 20px 16px">
+      <button class="btn primary" onclick="closeEditor();renderComposer()">Listo</button></div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function contactRow(n,p,i){
+  const sel = composer.recipients.some(r=>r.value===p);
+  return `<div class="settings-row" style="margin:0 20px;border-bottom:var(--hairline) solid var(--border);padding-left:0" data-name="${esc(n.toLowerCase())}" onclick="toggleContact('${esc(n)}','${p}',this)">
+    <div class="s-label">${esc(n)}<div class="s-hint">${p}</div></div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${sel?'var(--brand)':'var(--border)'}" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+  </div>`;
+}
+function toggleContact(name, phone, el){
+  const i = composer.recipients.findIndex(r=>r.value===phone);
+  if(i>=0) composer.recipients.splice(i,1);
+  else composer.recipients.push({type:'contacto', value:phone, name});
+  const on = composer.recipients.some(r=>r.value===phone);
+  el.querySelector('svg').setAttribute('stroke', on?'var(--brand)':'var(--border)');
+  $('#cCount').textContent = composer.recipients.length;
+}
+function filterContacts(){
+  const q = $('#cSearch').value.toLowerCase();
+  document.querySelectorAll('#cList .settings-row').forEach(r=>{
+    r.style.display = r.dataset.name.includes(q)?'':'none';
+  });
+}
+function filterChip(el){
+  el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function confirmNumber(){
+  const v = $('#numInput').value.trim();
+  if(!v){ toast('Añade al menos un contacto, grupo o número.'); return; }
+  composer.recipients.push({type:'numero', value:v, name:v});
+  closeEditor(); renderComposer(); toast('Destinatario añadido');
+}
+function confirmWa(type){
+  const v = $('#waInput').value.trim();
+  if(!v){ toast('Añade al menos un contacto, grupo o número.'); return; }
+  composer.recipients.push({type: type==='group'?'grupo':'contacto', value:v, name:$('#waName').value.trim()||v});
+  closeEditor(); renderComposer(); toast(type==='group'?'Grupo añadido':'Destinatario añadido');
+}
+
+/* ---------- listas guardadas (449372) ---------- */
+function openListsSheet(){
+  const lists = LS.get('lists', []);
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Listas guardadas</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    <div class="pill-hint" style="text-align:left">Toca una lista para añadir todos sus destinatarios.</div>
+    <div style="margin:0 20px">
+      ${lists.length? lists.map((l,i)=>`
+        <div class="settings-row" style="border-bottom:var(--hairline) solid var(--border);padding-left:0" onclick="applyList(${i})">
+          <div class="s-label">${esc(l.name)}<div class="s-hint">${l.recipients.length} destinatario(s)</div></div>
+          <button class="icon-btn" onclick="event.stopPropagation();renameList(${i})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>
+          <button class="icon-btn" style="color:var(--danger)" onclick="event.stopPropagation();confirmDeleteList(${i})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+        </div>`).join('')
+      : `<div style="font-size:13px;color:var(--muted);padding:8px 0">Aún no tienes listas guardadas. Añade destinatarios y usa «Guardar selección como lista».</div>`}
+    </div>
+    <div style="padding:14px 20px 16px;display:flex;flex-direction:column;gap:8px">
+      ${composer.recipients.length?`<button class="btn primary" onclick="saveSelectionAsList()">Guardar selección actual</button>`:''}
+      <button class="btn secondary" onclick="importCSV()">Importar CSV</button>
+      <button class="btn secondary" onclick="closeEditor()">Cerrar</button>
+    </div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function applyList(i){
+  const lists = LS.get('lists', []);
+  lists[i].recipients.forEach(r=>{
+    if(!composer.recipients.some(x=>x.value===r.value)) composer.recipients.push(r);
+  });
+  closeEditor(); renderComposer(); toast('Lista «'+lists[i].name+'» aplicada');
+}
+function confirmDeleteList(i){
+  const lists = LS.get('lists', []);
+  showAlert('Eliminar lista','¿Eliminar «'+lists[i].name+'»?',[
+    {label:'No', cls:'secondary', fn:hideAlert},
+    {label:'Sí', cls:'danger', fn:()=>{
+      lists.splice(i,1); LS.set('lists',lists); hideAlert(); openListsSheet();
+    }}
+  ]);
+}
+function renameList(i){
+  const lists = LS.get('lists', []);
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Renombrar lista</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    <div class="field"><input class="input" id="listName" value="${esc(lists[i].name)}"></div>
+    <div style="padding:4px 20px 16px">
+      <button class="btn primary" onclick="doRenameList(${i})">Guardar nombre</button></div>`;
+}
+function doRenameList(i){
+  const lists = LS.get('lists', []);
+  const v = $('#listName').value.trim(); if(!v) return;
+  lists[i].name = v; LS.set('lists',lists); openListsSheet(); toast('Guardado');
+}
+function saveSelectionAsList(){
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Guardar lista</div>
+      <button class="icon-btn" onclick="closeEditor()">✕</button></div>
+    <div style="font-size:13px;color:var(--subtext);padding:0 20px 10px">${composer.recipients.length} destinatario(s) en esta lista.</div>
+    <div class="field"><input class="input" id="listName" placeholder="Ej. Clientes, equipo, familia"></div>
+    <div style="padding:4px 20px 16px">
+      <button class="btn primary" onclick="doSaveList()">Guardar lista</button></div>`;
+  $('#editorOverlay').classList.add('show');
+}
+function doSaveList(){
+  const name = $('#listName').value.trim();
+  if(!composer.recipients.length){ toast('Lista vacía · No hay destinatarios para guardar.'); return; }
+  if(!name){ toast('Ponle un nombre a la lista.'); return; }
+  const lists = LS.get('lists', []);
+  lists.push({name, recipients: JSON.parse(JSON.stringify(composer.recipients))});
+  LS.set('lists', lists);
+  closeEditor(); toast('Guardado · Lista «'+name+'»');
+}
+function importCSV(){
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='.csv,text/csv,text/plain,application/vnd.ms-excel';
+  inp.onchange = ()=>{
+    const f = inp.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      const rows = rd.result.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);
+      let added = 0;
+      rows.forEach(r=>{
+        const parts = r.split(',').map(s=>s.trim().replace(/^"|"$/g,''));
+        const phone = parts[1]||parts[0];
+        if(!phone || !/\d{6,}/.test(phone)) return;
+        if(/^nombre|name|tel|phone|n[uú]mero/i.test(parts[0]) && !parts[1]) return;
+        const val = parts[1]||parts[0];
+        if(!composer.recipients.some(x=>x.value===val)){
+          composer.recipients.push({type:'numero', value:val, name:parts[0]&&parts[1]?parts[0]:val});
+          added++;
+        }
+      });
+      if(!added){ toast('CSV sin contactos · No se encontraron teléfonos válidos. Usa el formato: nombre, teléfono (con código de país).'); return; }
+      closeEditor(); renderComposer(); toast('Lista importada · '+added+' contacto(s)');
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+}
+
+/* ---------- validaciones (onSave 445387–445824) ---------- */
+function submitComposer(){
+  const c = composer;
+  if(!c.recipients.length){ showAlert('Faltan destinatarios','Añade al menos un contacto, grupo o número.',[{label:'OK',cls:'primary',fn:hideAlert}]); return; }
+  if(!c.message.trim() && !(c.attachments||[]).length){ showAlert('Falta el mensaje','Escribe un texto o adjunta un archivo.',[{label:'OK',cls:'primary',fn:hideAlert}]); return; }
+  if(c.scheduledAt <= Date.now() && !c.id){ showAlert('Hora inválida','Elige un momento en el futuro.',[{label:'OK',cls:'primary',fn:hideAlert}]); return; }
+  if(c.repeatType!=='none' && c.repeatUntil && c.repeatUntil <= c.scheduledAt){
+    showAlert('Fecha de fin inválida','La repetición debe terminar después del primer envío.',[{label:'OK',cls:'primary',fn:hideAlert}]); return; }
+  if(c.followUpOn && !(c.followUpMessage||'').trim()){
+    showAlert('Falta el seguimiento','Escribe el mensaje que se enviará si el contacto no responde.',[{label:'OK',cls:'primary',fn:hideAlert}]); return; }
+  try{
+    delete c._mode;
+    if(c.id){
+      const i = state.schedules.findIndex(x=>x.id===c.id);
+      if(c.status==='sent'||c.status==='cancelled') c.status='pending';
+      state.schedules[i] = c;
+    } else {
+      c.id = uid();
+      state.schedules.push(c);
+    }
+    save(); closeComposer(); switchTab('schedules'); toast('Guardado');
+  }catch(e){ showAlert('Error inesperado','No se pudo programar',[{label:'OK',cls:'primary',fn:hideAlert}]); }
+}
+</script>
+</body>
+</html>
