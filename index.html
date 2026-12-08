@@ -1707,7 +1707,8 @@ function exportBackup(){
   const data = {
     version: '1.13.1', exportedAt: new Date().toISOString(),
     schedules: state.schedules, rules: state.rules, templates: state.templates,
-    lists: LS.get('lists',[]), history: state.history, settings: state.settings
+    lists: LS.get('lists',[]), contacts: LS.get('contacts',[]),
+    history: state.history, settings: state.settings
   };
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a');
@@ -1731,6 +1732,7 @@ function importBackup(){
         state.templates = d.templates||[];
         state.history = d.history||[];
         if(d.lists) LS.set('lists', d.lists);
+        if(d.contacts) saveAgenda(d.contacts);
         save(); render(); toast('Respaldo importado · '+(d.schedules||[]).length+' envíos, '+(d.rules||[]).length+' reglas, '+(d.templates||[]).length+' plantillas.');
       }catch(e){ toast('Archivo inválido · No se pudo importar el respaldo'); }
     };
@@ -1743,6 +1745,7 @@ function clearAll(){
     {label:'Cancelar', cls:'secondary', fn:hideAlert},
     {label:'Borrar', cls:'danger', fn:()=>{
       state.schedules=[]; state.rules=[]; state.templates=[]; state.history=[];
+      LS.set('contacts', []); LS.set('lists', []);
       save(); hideAlert(); render(); toast('Datos borrados');
     }}
   ]);
@@ -2243,11 +2246,12 @@ function insertComposerMsg(txt){
 function openRecipientSheet(){
   const lists = LS.get('lists', []);
   const rows = [
-    ['contacts','Contactos del teléfono','Elige uno o varios de tu agenda'],
+    ['contacts','Contactos del teléfono','Agenda real (Android) · agenda de la app (iOS)'],
     ['wacontact','Contacto de WhatsApp','Toca el chat dentro de WhatsApp'],
     ['group','Grupo de WhatsApp','Toca el grupo dentro de WhatsApp'],
     ['number','Escribir un número','Introduce el teléfono manualmente'],
-    ['lists','Listas guardadas','Añade varios destinatarios de una vez']
+    ['lists','Listas guardadas','Añade varios destinatarios de una vez'],
+    ['import','Importar contactos','Pega una lista o un CSV (nombre, teléfono)']
   ];
   $('#editorSheet').innerHTML = `
     <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Añadir destinatario</div>
@@ -2260,6 +2264,7 @@ function openRecipientSheet(){
               ${k==='contacts'?'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'
                 :k==='number'?'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
                 :k==='lists'?'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+                :k==='import'?'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'
                 :'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'}
             </svg></div>
           <div class="s-label">${t}<div class="s-hint">${s}</div></div>
@@ -2302,12 +2307,57 @@ function pickRecipientType(type){
     return;
   }
   if(type==='lists'){ openListsSheet(); return; }
-  // Contactos del teléfono → modal con búsqueda + chips
-  const contacts = [
-    ['Ana Torres','+34 611 222 333'],['Luis Mendoza','+34 622 333 444'],['Carla Ruiz','+34 633 444 555'],
-    ['Diego Herrera','+34 644 555 666'],['Sofía Navarro','+34 655 666 777'],['Jorge Peña','+34 666 777 888'],
-    ['Marta Gil','+34 677 888 999'],['Equipo ventas','+34 600 000 000']
-  ];
+  if(type==='import'){ openImportContacts(); return; }
+  // Contactos: agenda nativa del teléfono donde exista (Android/Chrome),
+  // agenda de la app en el resto (iOS no expone contactos a las webs)
+  if(type==='contacts'){
+    if(navigator.contacts && typeof navigator.contacts.select === 'function'){
+      pickNativeContacts(); return;
+    }
+    openAgenda(); return;
+  }
+}
+
+/* ---------- agenda de contactos (selección de contactos) ---------- */
+function getAgenda(){ return LS.get('contacts', []); }
+function saveAgenda(a){ LS.set('contacts', a); }
+function agendaAdd(name, phone){
+  const p = String(phone||'').trim();
+  if(!p) return false;
+  const a = getAgenda();
+  if(a.some(c => c.phone === p)) return false;
+  a.push({ name: String(name||'').trim() || p, phone: p });
+  saveAgenda(a);
+  return true;
+}
+function agendaAddToComposer(name, phone){
+  if(!composer.recipients.some(r => r.value === phone))
+    composer.recipients.push({ type:'contacto', value:phone, name: name||phone });
+}
+/* Selector nativo de contactos (Contact Picker API: Chrome/Android) */
+function pickNativeContacts(){
+  navigator.contacts.select(['name','tel'], {multiple:true}).then(sel => {
+    if(!sel || !sel.length) return; // cancelado
+    let added = 0;
+    sel.forEach(c => {
+      const name = (c.name && c.name[0]) || '';
+      const tel = (c.tel && c.tel[0]) || '';
+      if(!tel) return;
+      const isNew = agendaAdd(name, tel);
+      if(!composer.recipients.some(r => r.value === tel)){ added++; agendaAddToComposer(name, tel); }
+      else if(!isNew) { /* ya estaba */ }
+    });
+    toast(added ? added + ' contacto' + (added===1?'':'s') + ' añadido' + (added===1?'':'s') + ' desde la agenda'
+                 : 'Ya estaban añadidos');
+    renderComposer();
+  }).catch(e => {
+    console.error(e);
+    openAgenda(); // si el picker no abre, mostramos la agenda de la app
+  });
+}
+function openAgenda(){
+  const agenda = getAgenda();
+  const canNative = !!(navigator.contacts && navigator.contacts.select);
   $('#editorSheet').innerHTML = `
     <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Contactos (<span id="cCount">${composer.recipients.length}</span> elegidos)</div>
       <button class="icon-btn" onclick="closeEditor()">✕</button></div>
@@ -2315,41 +2365,106 @@ function pickRecipientType(type){
       <input class="input" id="cSearch" placeholder="Buscar…" oninput="filterContacts()" style="padding-left:36px">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:32px;top:14px"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     </div>
-    <div style="display:flex;gap:6px;padding:0 20px 8px">
-      <button class="chip active" data-f="contacto" onclick="filterChip(this)">contacto</button>
-      <button class="chip" data-f="grupo" onclick="filterChip(this)">grupo</button>
-    </div>
+    ${canNative ? `
+      <div style="padding:0 20px 8px">
+        <button class="btn secondary" style="width:100%" onclick="pickNativeContacts()">Elegir de la agenda del teléfono</button>
+      </div>` : `
+      <div class="pill-hint" style="text-align:left;margin:0 20px 8px">
+        iOS no permite leer la agenda (ni la de WhatsApp) desde una web: añade aquí tus contactos y quedan guardados en este dispositivo.
+        Desde Chrome en Android se abre la agenda real del teléfono.
+      </div>`}
     <div id="cList">
-      ${contacts.map(([n,p],i)=>contactRow(n,p,i)).join('')}
+      ${agenda.length
+        ? agenda.map((c,i) => contactRow(c.name, c.phone, i)).join('')
+        : `<div class="pill-hint" style="text-align:center;padding:24px 32px">
+             Aún no tienes contactos guardados.<br>Añádelos con «Añadir» o pégalos desde WhatsApp con «Importar».
+           </div>`}
     </div>
-    <div style="padding:12px 20px 16px">
-      <button class="btn primary" onclick="closeEditor();renderComposer()">Listo</button></div>`;
+    <div style="display:flex;gap:8px;padding:12px 20px 16px">
+      <button class="btn secondary" onclick="openAddContact()">Añadir</button>
+      <button class="btn secondary" onclick="openImportContacts()">Importar/pegar</button>
+      <button class="btn primary" style="margin-left:auto" onclick="closeEditor();renderComposer()">Listo</button>
+    </div>`;
   $('#editorOverlay').classList.add('show');
 }
-function contactRow(n,p,i){
-  const sel = composer.recipients.some(r=>r.value===p);
-  return `<div class="settings-row" style="margin:0 20px;border-bottom:var(--hairline) solid var(--border);padding-left:0" data-name="${esc(n.toLowerCase())}" onclick="toggleContact('${esc(n)}','${p}',this)">
-    <div class="s-label">${esc(n)}<div class="s-hint">${p}</div></div>
+function contactRow(n, p, i){
+  const sel = composer.recipients.some(r => r.value === p);
+  return `<div class="settings-row" style="margin:0 20px;border-bottom:var(--hairline) solid var(--border);padding-left:0" data-name="${esc(String(n).toLowerCase()+' '+String(p).toLowerCase())}" onclick="toggleContact(${i}, this)">
+    <div class="s-label">${esc(n)}<div class="s-hint">${esc(p)}</div></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${sel?'var(--brand)':'var(--border)'}" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
   </div>`;
 }
-function toggleContact(name, phone, el){
-  const i = composer.recipients.findIndex(r=>r.value===phone);
-  if(i>=0) composer.recipients.splice(i,1);
-  else composer.recipients.push({type:'contacto', value:phone, name});
-  const on = composer.recipients.some(r=>r.value===phone);
-  el.querySelector('svg').setAttribute('stroke', on?'var(--brand)':'var(--border)');
-  $('#cCount').textContent = composer.recipients.length;
+function toggleContact(i, el){
+  const c = getAgenda()[i];
+  if(!c) return;
+  const idx = composer.recipients.findIndex(r => r.value === c.phone);
+  if(idx >= 0) composer.recipients.splice(idx,1);
+  else composer.recipients.push({ type:'contacto', value:c.phone, name:c.name });
+  const on = composer.recipients.some(r => r.value === c.phone);
+  const svg = el.querySelector('svg');
+  if(svg) svg.setAttribute('stroke', on ? 'var(--brand)' : 'var(--border)');
+  const cnt = $('#cCount');
+  if(cnt) cnt.textContent = composer.recipients.length;
 }
 function filterContacts(){
-  const q = $('#cSearch').value.toLowerCase();
+  const q = ($('#cSearch')?.value||'').toLowerCase();
   document.querySelectorAll('#cList .settings-row').forEach(r=>{
-    r.style.display = r.dataset.name.includes(q)?'':'none';
+    r.style.display = (r.dataset.name||'').includes(q) ? '' : 'none';
   });
 }
-function filterChip(el){
-  el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  el.classList.add('active');
+function openAddContact(){
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Añadir contacto</div>
+      <button class="icon-btn" onclick="openAgenda()">✕</button></div>
+    <div class="field"><input class="input" id="acName" placeholder="Nombre" autocomplete="name"></div>
+    <div class="field"><input class="input" id="acPhone" type="tel" placeholder="+34 600 000 000" autocomplete="tel"></div>
+    <div style="padding:4px 20px 16px">
+      <button class="btn primary" onclick="confirmAddContact()">Guardar y añadir al mensaje</button></div>`;
+  setTimeout(()=>{ const el=$('#acName'); el&&el.focus(); },50);
+}
+function confirmAddContact(){
+  const n = $('#acName').value.trim(), p = $('#acPhone').value.trim();
+  if(!p){ toast('Falta el número'); return; }
+  if(!agendaAdd(n,p)){ toast('Ese número ya está en tus contactos'); openAgenda(); return; }
+  agendaAddToComposer(n, p);
+  renderComposer(); openAgenda(); toast('Contacto guardado');
+}
+function openImportContacts(){
+  $('#editorSheet').innerHTML = `
+    <div class="sheet-header"><div class="s-title" style="font-size:18px;font-weight:800">Importar contactos</div>
+      <button class="icon-btn" onclick="openAgenda()">✕</button></div>
+    <div class="pill-hint" style="text-align:left;margin:0 20px 8px">
+      Pega una línea por contacto: <b>Nombre, número</b> (también CSV con punto y coma o tabulador).
+      Solo números también vale. Copia y pega aquí la lista de tu chat o de tu agenda.
+    </div>
+    <div class="field">
+      <textarea class="textarea" id="impText" rows="8" placeholder="Ana Torres, +34 611 222 333
+Luis Mendoza; +34 622 333 444
++34 633 444 555"></textarea>
+    </div>
+    <div style="padding:4px 20px 16px">
+      <button class="btn primary" onclick="confirmImportContacts()">Importar</button></div>`;
+  setTimeout(()=>{ const el=$('#impText'); el&&el.focus(); },50);
+}
+function confirmImportContacts(){
+  const raw = $('#impText').value || '';
+  const lines = raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length){ toast('Pega al menos un contacto'); return; }
+  let added = 0;
+  lines.forEach(l => {
+    l = l.replace(/^["']|["']$/g,'');
+    const parts = l.split(/[,;\t]+/).map(s=>s.trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+    let name = '', phone = '';
+    if(parts.length >= 2){ name = parts[0]; phone = parts[1]; }
+    else phone = parts[0];
+    phone = phone.replace(/[^\d+]/g,'');
+    if(!phone || phone.length < 6) return;
+    if(agendaAdd(name, phone)){ added++; agendaAddToComposer(name, phone); }
+  });
+  renderComposer();
+  openAgenda();
+  toast(added ? added + ' contacto' + (added===1?'':'s') + ' importado' + (added===1?'':'s')
+              : 'No se añadieron contactos nuevos');
 }
 function confirmNumber(){
   const v = $('#numInput').value.trim();
